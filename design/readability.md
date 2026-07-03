@@ -116,6 +116,10 @@ Private Cloud Compute（PCC）可以先理解成 Apple 為部分雲端 AI 任務
 
 英文版必須保留等效的限定語氣：「保證適用於 PCC 請求」「Apple claims vs independently verifiable」「no reproducible builds」「the threat model has assumed boundaries」「cannot directly infer」。**不得**為了讀起來更順而弱化或省略這些邊界（術語對照見 [`docs/BILINGUAL_TERMS.md`](../docs/BILINGUAL_TERMS.md) §4）。
 
+## 14. 兩色彩方案下的可讀性底線（v2.1）
+
+Web 亮／暗兩方案（`DESIGN.md` §4.5／§20）皆須：正文對比 ≥ 4.5:1（AA）；Reading 模式 source pill **有效對比 ≥ 3:1**（前景色 × opacity 疊底色計算）；boundary／warning／misconception callout 在暗色下不得比亮色更不醒目。暗色是純呈現層——不得藉配色改變 claim 語氣或降低來源可見度。
+
 ---
 
 ## PCC 專屬語氣（tone）

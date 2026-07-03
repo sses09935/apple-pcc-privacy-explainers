@@ -35,6 +35,9 @@ const cssChecks = {
   'audit .status-pill': /\[data-reader-mode="audit"\][^{]*\.status-pill/.test(css),
   'audit .toc': /\[data-reader-mode="audit"\][^{]*\.toc/.test(css),
   '.language-switcher': /\.language-switcher/.test(css),
+  'dark-scheme tokens': /\[data-color-scheme="dark"\]/.test(css),
+  '.scheme-toggle': /\.scheme-toggle/.test(css),
+  '.skip-link': /\.skip-link/.test(css),
 };
 const cssFound = Object.entries(cssChecks).filter(([, v]) => v).map(([k]) => k);
 for (const [k, v] of Object.entries(cssChecks)) if (!v) issues.push(`site.css 缺 mode selector：${k}`);
@@ -48,7 +51,12 @@ function checkPage(rel, { isArticle }) {
   const must = {
     'CSS 載入': /<link rel="stylesheet" href="[^"]*site\.css">/.test(h),
     '<html data-reader-mode>': /<html[^>]*data-reader-mode="reading"/.test(h),
+    '<html data-color-scheme>': /<html[^>]*data-color-scheme="light"/.test(h),
     '早期 mode script（localStorage）': /pcc-reader-mode/.test(h),
+    '早期 scheme script（localStorage）': /pcc-color-scheme/.test(h),
+    'scheme toggle 按鈕': /class="scheme-toggle"/.test(h),
+    'skip link': /class="skip-link"/.test(h),
+    'skip link 目標（#main）': /id="main"/.test(h),
     'language switcher': /class="language-switcher"/.test(h),
     'footer 最後更新/Last updated': /最後更新|Last updated/.test(h),
     'footer version': /releases\/tag\//.test(h),
@@ -94,4 +102,4 @@ if (issues.length) {
   console.error(`\n✗ Web debug：發現 ${issues.length} 項問題\n` + issues.map(i => '  - ' + i).join('\n'));
   process.exit(1);
 }
-console.log('\n✓ Web debug：所有頁面含 mode toggle / source refs / callouts / language switcher / footer metadata；site.css 含 reading+audit mode selectors。');
+console.log('\n✓ Web debug：所有頁面含 mode toggle / scheme toggle / skip link / source refs / callouts / language switcher / footer metadata；site.css 含 reading+audit mode selectors 與 dark-scheme tokens。');

@@ -172,6 +172,32 @@ PCC Privacy Explainers 是一個**可稽核的繁體中文 AI 隱私解說專案
 
 **Spacing scale（彙整自既有 CSS，PDF/Web 共用節奏）**：段距 `~.7em`、清單項距 `~.3em`、區塊（callout/figure/table）上下 `~1–1.2em`、章節 `h2` 上 `~1.7em`。PDF 走 A4 分頁（每章另起頁）；Web 走連續捲動＋章節留白。新增間距前先確認既有值，不要新造一套尺標。
 
+### 4.5 Color schemes（light / dark，v2.1 新增，Web only）
+
+> Web 支援亮／暗兩色彩方案。**暗色是純呈現層**：不得改變任何 claim 的語氣、來源可見度層級或 callout 語意。
+> **PDF 不受本節影響**（維持單一亮色列印樣式；`base.css`／`theme-*.css` 不含 dark tokens）。
+> 狀態載於 `<html data-color-scheme="light|dark">`，由 head 早期 script 在 paint 前解析：
+> `localStorage['pcc-color-scheme']`（使用者手動選擇）優先，否則跟隨 `prefers-color-scheme`；
+> 未手動選擇時跟隨系統即時切換。**無 JS 時靜態預設 light**（文件化的已知限制）。
+> 切換元件＝nav 的 `.scheme-toggle`（見 §14／`design/component-contract.md`）。
+
+| Token | Light（現行） | Dark |
+|---|---|---|
+| `--bg` / `--bg-soft` | `#ffffff` / `#f7f8fa` | `#0f1216` / `#151a21` |
+| `--fg` / `--muted` | `#16181d` / `#5b616e` | `#e8eaf0` / `#9aa3b2` |
+| `--rule` | `#e9eaee` | `#2a303c` |
+| `--on-accent`（本 pass 新增） | `#ffffff` | `#10131a`（accent 變亮後，其上文字改深色） |
+| `--code-bg` / `--code-fg` | `#eef1f6` / `#1e3a8a` | `#1a2130` / `#b7c7ff` |
+| dev `--accent`/`--accent-soft`/`--accent-ink` | `#1d4ed8`/`#eef3ff`/`#0b2e7a` | `#7c9eff`/`#182440`/`#c9d7ff` |
+| power `--accent`/`--accent-soft`/`--accent-ink` | `#6d28d9`/`#f2ecfe`/`#3b0f73` | `#b39dfc`/`#241b3e`/`#e2d8ff` |
+| general `--accent`/`--accent-soft`/`--accent-ink` | `#ea6a2c`/`#fdf0e6`/`#8a3b12` | `#ff9e66`/`#33220f`/`#ffd3b3` |
+| callout boundary bg/border | `#f1f5f9`/`#475569` | `#1a222d`/`#8fa3bb` |
+| callout warning bg/border | `#fdf1e3`/`#b45309` | `#2e2210`/`#e8a33d` |
+| callout misconception bg/border | `#fdf0f2`/`#9f1239` | `#301a22`/`#f27d93` |
+| `--status-claim` / `--status-verifiable` | `#475569`/`#0f766e` | `#9fb0c4`/`#3ecfba` |
+
+**驗收（兩方案 × 兩 reader mode，共 4 組合）**：正文對比 ≥ 4.5:1（AA）；Reading 模式 source pill 有效對比 ≥ 3:1；boundary／warning／misconception callout 在暗色下不得比亮色更不醒目；Audit 模式高亮語意不變。暗色**不得**做成霓虹／發光（呼應 §4.4 克制原則）。
+
 ## 5. Typography
 
 - **內文以 CJK 字型為首**：PingFang TC → Hiragino → Heiti → Noto Sans/Serif CJK TC（CI/Linux），英數 fallback 到 Inter / system。
@@ -304,6 +330,7 @@ PCC Privacy Explainers 是一個**可稽核的繁體中文 AI 隱私解說專案
 
 > 角色不同，勿混用：google-labs-code/design.md 影響的是**把本檔當單一 source of truth 的規格思想**；OpenKnowledge / OKB 影響的是**知識治理與 agent workflow**；MkDocs / GOV.UK / Primer / USWDS 影響的是**閱讀體驗與 UI 語言**。
 > 這些來源僅作為設計靈感、資訊架構、知識治理與 agent workflow 參考，**不是背書，也不是程式碼來源**。正文可讀性規則見 [`design/readability.md`](design/readability.md)。
+> **外部審閱面條款**：Claude Design 或任何外部 design project 僅為**視覺審閱面（preview surface）**，非權威來源；一切設計決策以本檔與 `design/*` 的落地為準，兩者衝突時**以 repo 為準**。審閱面產生的決策，落地前必須先轉寫回本檔（token／規則），再改 CSS。
 
 ## 14. Component contract
 
@@ -393,6 +420,9 @@ PCC Privacy Explainers 是一個**可稽核的繁體中文 AI 隱私解說專案
 | **Source reference interaction** | `.source-ref` 預設克制、hover/focus 清楚、可點擊跳來源並可回跳；**不得隱藏到不可見**。 |
 | **Reader / check mode** | `.reader-tools` + `.reader-mode-toggle`：閱讀模式（預設、低干擾）↔ 查核模式（高亮所有 `.source-ref`）。查核模式**只改呈現、不改事實**。 |
 | **Language switcher** | `.language-switcher` 置於 nav 右側（CTA 前）；連到**對應頁面**的另一語言（`developer.html ↔ en/developer.html`），非只回首頁；清楚但不喧賓奪主。 |
+| **Color scheme** | 亮／暗兩方案（§4.5、§20）：`.scheme-toggle` 置於 nav（language switcher 前）；手動選擇持久化，未選擇時跟隨系統；暗色純呈現層，PDF 不受影響。 |
+| **Accessibility** | `.skip-link`（視覺隱藏、focus 顯示，跳至 `#main`）；互動控件（reader-mode toggle／language switcher／scheme toggle）於 mobile 觸控目標 ≥ 44px；`:focus-visible` 以低特異性全域 outline 兜底（自帶 focus 樣式的元件不受影響）。 |
+| **Mid-width nav（641–900px）** | 平板／小視窗區間收斂 nav 的 gap／字級／padding，避免多層換行；`row-gap` 控制換行行距。 |
 | **Footer metadata** | 統一顯示 project name／version／commit／last updated／**language**／GitHub repo／license；格式預留與 AFM3 對齊。 |
 
 ## 18. Bilingual design rules
@@ -439,4 +469,21 @@ Audit mode must make source references, boundary callouts, and limitation marker
 
 - **PDF 不含 toggle**：PDF 由 `build/md2html.mjs` 產出，`<html lang>` 無 `data-reader-mode`，故 reading/audit selectors 不生效，PDF 用 base 樣式（source pill 可辨識但不喧賓奪主）。PDF 不得出現「Reading mode / Audit mode」按鈕。
 - **兩模式都不得隱藏來源**：reading 只是降低視覺權重，不可 `display:none`。
+- **Reading 模式 source pill 有效對比 ≥ 3:1**（v2.1 起）：降權重不等於降到看不清；對比以「pill 前景色 × opacity 疊底色」的有效色計算。
 - 變更 mode 呈現 → 更新 `qa-report.md`（見 `§15.2`）。可測性由 `build/debug-web.mjs` 驗證。
+
+## 20. Color scheme（light / dark）
+
+Light and dark are presentation-only color schemes.
+Both schemes must preserve source visibility, callout semantics, and claim tone.
+Dark must not weaken boundary, warning, or misconception visibility relative to light.
+
+### 實作（Web only）
+
+- 狀態載於 **`<html data-color-scheme="light|dark">`**；靜態預設 `light`（無 JS＝light，文件化限制）。
+- head 早期 script 於 paint 前解析：`localStorage['pcc-color-scheme']`（`light`|`dark`，使用者手動選擇）優先；未手動選擇時跟隨 `prefers-color-scheme`，並監聽系統切換即時跟隨。
+- **`.scheme-toggle`**（nav，全站每頁）：切換 light ↔ dark、寫回 localStorage、同步 `aria-pressed`／`aria-label`／`title`／圖示（🌙／☀️）。
+- CSS 選擇器一律用 `html[data-color-scheme="dark"]`（token 覆寫，見 §4.5）；同時設定 CSS `color-scheme` 屬性讓捲軸／表單控件跟隨。
+- 與 reader mode **正交**：2 schemes × 2 modes 共 4 組合，全部通過 §4.5 驗收；與 `html.lowfx` 相容（lowfx 仍剝除昂貴陰影，但保留色彩方案差異）。
+- **PDF 一律亮色**：`md2html.mjs` 輸出無 `data-color-scheme`，dark selectors 不生效；PDF 不得出現 scheme toggle。
+- 變更 scheme 呈現 → 更新 `qa-report.md`；可測性由 `build/debug-web.mjs` 驗證（scheme toggle 存在＋dark selectors 存在）。
