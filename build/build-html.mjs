@@ -41,17 +41,17 @@ const PATHS = {
 // 受眾文件（繁中為 source-of-record，英文為 source-aligned translation）
 const DOCS = [
   {
-    key: 'developer', cls: 'dev', icon: '🛡️', out: 'developer.html', pdf: 'PCC-Developer.pdf', pdfEn: 'PCC-Developer-EN.pdf',
+    key: 'developer', cls: 'dev', icon: '🛡️', out: 'developer.html', pdf: 'PCC-Developer-zh-Hant.pdf', pdfEn: 'PCC-Developer-EN.pdf',
     zh: { file: 'content/drafts/01-developer.md', title: '開發者版', who: '工程師 / 安全研究員', goal: '看威脅模型、attestation、VRE 驗證', mins: '約 25–35 分', depth: '深度：高（技術）', desc: 'PCC 威脅模型、attestation、開機信任鏈、請求生命週期與 VRE 動手驗證——繁中技術解說，逐條附 Apple 官方來源。' },
     en: { file: 'content/drafts/en/developer.md', title: 'Developer edition', who: 'Engineers / security researchers', goal: 'Threat model, attestation, hands-on VRE verification', mins: '~25–35 min', depth: 'Depth: high (technical)', desc: 'PCC threat model, attestation, boot trust chain, request lifecycle and hands-on VRE verification — a source-bounded technical explainer citing Apple official sources only.' },
   },
   {
-    key: 'ai-user', cls: 'power', icon: '💬', out: 'ai-user.html', pdf: 'PCC-AI-User.pdf', pdfEn: 'PCC-AI-User-EN.pdf',
+    key: 'ai-user', cls: 'power', icon: '💬', out: 'ai-user.html', pdf: 'PCC-AI-User-zh-Hant.pdf', pdfEn: 'PCC-AI-User-EN.pdf',
     zh: { file: 'content/drafts/02-power-user.md', title: 'AI 使用者版', who: 'AI 工具重度使用者', goal: '判斷 PCC 對個人隱私的實際意義', mins: '約 12–18 分', depth: '深度：中', desc: 'PCC 對個人隱私的實際意義：五大要求類比、請求旅程、評估任何 AI 服務的清單——繁中解說，只引用 Apple 官方來源。' },
     en: { file: 'content/drafts/en/ai-user.md', title: 'AI user edition', who: 'Heavy AI-tool users', goal: 'What PCC actually means for your privacy', mins: '~12–18 min', depth: 'Depth: medium', desc: 'What PCC actually means for your privacy: analogies for the five requirements, the request journey, and a checklist for evaluating any AI service — citing Apple official sources only.' },
   },
   {
-    key: 'general', cls: 'general', icon: '🌱', out: 'general.html', pdf: 'PCC-General-Public.pdf', pdfEn: 'PCC-General-Public-EN.pdf',
+    key: 'general', cls: 'general', icon: '🌱', out: 'general.html', pdf: 'PCC-General-Public-zh-Hant.pdf', pdfEn: 'PCC-General-Public-EN.pdf',
     zh: { file: 'content/drafts/03-general-public.md', title: '普羅大眾版', who: '非技術讀者', goal: '用比喻理解 Apple 為何需要 PCC', mins: '約 8–12 分', depth: '深度：低（比喻）', desc: '用三個生活化比喻，零術語理解 Apple 為何需要 Private Cloud Compute，以及它如何保護你——繁中解說。' },
     en: { file: 'content/drafts/en/general.md', title: 'General edition', who: 'Non-technical readers', goal: 'Understand why Apple needs PCC, through analogies', mins: '~8–12 min', depth: 'Depth: low (analogies)', desc: 'Three everyday analogies to understand, with no jargon, why Apple needs Private Cloud Compute and how it protects you.' },
   },
