@@ -87,7 +87,7 @@ PDF（`build/md2html.mjs`）與 Web（`build/build-html.mjs`）皆解析同一�
 
 ## 5. 與 AFM3 的相容性
 
-本系列（Apple AI Explainers）規劃中的姊妹專案 **AFM3** 將共用同一套呈現語言：
+本系列（Apple AI Explainers）的姊妹專案 **AFM3**（[apple-afm3-explainers](https://github.com/sses09935/apple-afm3-explainers)，已公開）共用同一套呈現語言：
 
 - **共用的是元件命名與呈現契約**（本表規範名稱），**不是事實內容**。PCC 與 AFM3 各自維持獨立的 KB 與來源邊界。
 - 新增／改名元件時，採對兩 repo 都中性的命名；避免 PCC 專有字眼鎖死契約。

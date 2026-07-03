@@ -1,5 +1,7 @@
 # QA Report — Phase 7 稽核與引用查核
 
+> **歷史紀錄說明**：本檔為跨越 2026-06-30 repo 重建（單一歷史化）前後的累積 QA 紀錄。文中 v1.1.0、v1.3 等屬重建前版本線，已整併入 v2.0.0；`artifacts/screenshots/` 為本地視覺證據，不進版控。各段保留當時原文。
+
 > 對照 `docs/PLAN.md` §9（稽核清單）與 §3.8（準確性紅線）。日期：2026-06-22。
 > 原則：無證據不標 pass；不靜默丟棄無法查證的宣稱。
 
@@ -27,6 +29,7 @@
 
 ### 2. 來源純度 ✅
 - 掃描 `content/`、`sources/`、`docs/` 全部 URL：僅 `security.apple.com` 與 `github.com/apple/*`（另含 README 提及的 `*.apple.com` 官方支援頁）。**無任何第三方來源**。
+- （註：2026-06-29 起 `docs/` 含設計參考 URL，屬設計參考、不在來源純度掃描範圍；掃描範圍為 `content/` 與 `sources/`，見 `build/check-sources.mjs`。）
 
 ### 3. 無事實漂移 ✅
 - 共用事實在三份間比對一致（深淺不同、不矛盾）：

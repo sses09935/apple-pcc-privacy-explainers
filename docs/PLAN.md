@@ -1,5 +1,7 @@
 # Apple PCC 隱私白皮書 ×3 —— Claude Code 執行計畫（詳版）
 
+> **歷史文件**：本檔為原始執行計畫存檔（2026-06-22），其 repo 結構、頁數與產物描述反映重建前狀態；現況以 `README.md`、`DESIGN.md`、`CHANGELOG.md` 為準。
+
 > **目標**:把 Apple Private Cloud Compute（PCC）在「AI 隱私」上做的事，做成 **三份受眾不同的 PDF**，
 > 每份回答三個問題:**為何要做 / 如何做到 / 做到了代表什麼**。
 > **設計原則**:單一真實來源(single source of truth)+ 反漂移。事實只定義一次,三份文件只是不同視角的「再框架」。

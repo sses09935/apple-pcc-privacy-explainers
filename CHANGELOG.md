@@ -4,7 +4,7 @@
 
 格式參考 [Keep a Changelog](https://keepachangelog.com/)，版本依 [Semantic Versioning](https://semver.org/lang/zh-TW/)。所有版本的 PDF 內容與來源**皆以 Apple 官方來源為唯一依據**；技術事實、`content/knowledge-base.md` 與 `sources/*` 自 v1.0.0 起零變動。
 
-> **版本線**：本 repo 採單一歷史、兩點 canonical 版本（`v1.0.0` 初版、`v2.0.0` 現行）。`v2.0.0` 整併先前的設計系統、雙語與可讀性／查核模式工作為單一發布，對齊 `apple-afm3-explainers` 版本線。
+> **版本線**：本 repo 採單一歷史、兩點 canonical 版本（`v1.0.0` 初版、`v2.0.0` 現行）。`v2.0.0` 整併先前的設計系統、雙語與可讀性／查核模式工作為單一發布，對齊 `apple-afm3-explainers` 版本線。`v1.0.0` 與 `v2.0.0` 指向**同一個 baseline commit**（單一歷史，無 tag 間 diff）；[1.0.0] 條目保留原 2026-06-22 初版發布內容的描述。
 
 ## [2.0.0] — 2026-06-30
 
