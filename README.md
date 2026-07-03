@@ -128,7 +128,7 @@ npm --prefix build run deploy       # 防漂移部署：須 commit 且 == origin
 
 ## 版本線（Release line）
 
-本 repo 於 2026-06-30 重建為**單一 commit 歷史**，採兩點 canonical 版本：`v1.0.0`（初版歷史里程碑）與 `v2.0.0`（現行），兩個 tag 指向**同一個 baseline commit**，因此不存在 tag 間 git diff。本專案的「可追溯」指 **claim → source** 的逐條追溯（每條事實掛 `[S0X]` ＋ 三支稽核腳本），非 git 過程史。詳見 [`CHANGELOG.md`](CHANGELOG.md) 與 [Releases](https://github.com/sses09935/apple-pcc-privacy-explainers/releases)。
+本 repo 於 2026-06-30 重建為**單一 baseline commit** 起點：`v1.0.0`（初版歷史里程碑）與 `v2.0.0` 指向**同一個 baseline commit**，因此這兩個 tag 之間不存在 git diff；**`v2.1.0` 起為正常逐版演進**（baseline 之後的 commit 歷史完整可查）。現行版本以 [Releases](https://github.com/sses09935/apple-pcc-privacy-explainers/releases) 為準。本專案的「可追溯」指 **claim → source** 的逐條追溯（每條事實掛 `[S0X]` ＋ 三支稽核腳本），非 git 過程史。詳見 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 來源與授權
 - 內容僅引用 Apple 官方來源（`security.apple.com` 與 `github.com/apple/*`），清單見 `sources/source-index.md`。
