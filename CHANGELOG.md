@@ -6,6 +6,25 @@
 
 > **版本線**：本 repo 採單一歷史、兩點 canonical 版本（`v1.0.0` 初版、`v2.0.0` 現行）。`v2.0.0` 整併先前的設計系統、雙語與可讀性／查核模式工作為單一發布，對齊 `apple-afm3-explainers` 版本線。`v1.0.0` 與 `v2.0.0` 指向**同一個 baseline commit**（單一歷史，無 tag 間 diff）；[1.0.0] 條目保留原 2026-06-22 初版發布內容的描述。
 
+## [2.1.0] — 2026-07-04
+
+Web 可讀性與跨裝置 pass（**純呈現層、Web only**；PDF 與核心事實層同 v2.0.0）。
+
+### Added
+- **亮／暗色彩方案（dark mode）**：`<html data-color-scheme>` ＋ nav `.scheme-toggle`；手動選擇持久化（`localStorage['pcc-color-scheme']`）、未選擇時跟隨系統並即時切換；`DESIGN.md` §4.5 dark tokens ＋ §20 行為規格；三受眾 accent 各有暗色版本；**PDF 不受影響（一律亮色）**。
+- 無障礙收尾：`.skip-link`（鍵盤跳至內容）、mobile 觸控目標 ≥ 44px（reader-toggle／language-switcher／scheme-toggle）、全域 `:focus-visible` 兜底（零特異性）。
+- `?debug=1` banner 顯示 scheme；`build/debug-web.mjs` 新增 scheme toggle／skip link／dark tokens 檢查。
+
+### Changed
+- **Reading 模式 source pill 有效對比 2.61:1 → 3.57:1（light）／4.15:1（dark）**；「≥ 3:1」成為 `DESIGN.md` §19 驗收線——降權重不等於降可見度。
+- 中頻寬（641–900px）nav 收斂與 mobile nav 換行整理。
+- 修正網站繁中 PDF 下載連結 404（v2.0.0 asset 改名 `-zh-Hant` 後 `build-html.mjs` 未跟上；首頁卡片＋文章頁共 6 連結）。
+- 敘事一致性修正：README（下載連結／build 指令／版本線章節）、release notes、wiki、新增 `NOTICE`（詳見 repo 歷史 2026-07-03–04）。
+
+### Notes
+- 已知限制：D／M／G 系列 SVG 為亮色資產，暗色下圖卡內為白底圖（與 PDF 一致）；無 JS 時色彩方案為 light。
+- 未動 `content/**`、`sources/**`、`assets/**`、PDF 管線；`git diff v1.0.0 -- content/knowledge-base.md sources` 仍為空。
+
 ## [2.0.0] — 2026-06-30
 
 Bilingual PCC Readability and Audit Mode System — 整併 v1.0.0 以來的雙語、可讀性設計系統與查核模式工作為現行 canonical 版本（核心事實層 `content/knowledge-base.md`、`sources/*` 自 v1.0.0 起 **零變動**）。
@@ -38,5 +57,6 @@ Bilingual PCC Readability and Audit Mode System — 整併 v1.0.0 以來的雙�
 - 單一事實庫逐條附 Apple 官方來源、來源索引（type／年份／網域）、內文↔來源雙向註腳。
 - 來源純度／引用完整性／來源 schema 稽核（本地 `npm --prefix build run qa`）＋ 防漂移 Firebase 部署；SEO（sitemap／robots／canonical／OG）。Apache-2.0。
 
+[2.1.0]: https://github.com/sses09935/apple-pcc-privacy-explainers/releases/tag/v2.1.0
 [2.0.0]: https://github.com/sses09935/apple-pcc-privacy-explainers/releases/tag/v2.0.0
 [1.0.0]: https://github.com/sses09935/apple-pcc-privacy-explainers/releases/tag/v1.0.0

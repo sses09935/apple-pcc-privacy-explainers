@@ -3,6 +3,7 @@
   --bg:#ffffff; --bg-soft:#f7f8fa; --fg:#16181d; --muted:#5b616e; --rule:#e9eaee;
   --accent:#1d4ed8; --accent-2:#3b82f6; --accent-soft:#eef3ff; --accent-ink:#0b2e7a;
   --code-bg:#eef1f6; --code-fg:#1e3a8a; --pre-bg:#0d1117; --pre-fg:#e6edf3; --pre-cmt:#8b98a5;
+  --on-accent:#ffffff;
   --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
   --maxw:760px;
   --font-body:"PingFang TC","Hiragino Sans GB","Heiti TC","Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
@@ -13,14 +14,14 @@ body.power{--accent:#6d28d9;--accent-2:#8b5cf6;--accent-soft:#f2ecfe;--accent-in
 body.general{--accent:#ea6a2c;--accent-2:#f59e0b;--accent-soft:#fdf0e6;--accent-ink:#8a3b12}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:light}
 body{margin:0;color:var(--fg);background:var(--bg);font-family:var(--font-body);
   font-size:clamp(16px,0.55vw + 14.2px,18px);line-height:1.78;letter-spacing:.01em;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
 ::selection{background:var(--accent-soft)}
 
 /* ── 導覽列 ── */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);
   backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);
   border-bottom:1px solid var(--rule)}
 .nav .in{max-width:980px;margin:0 auto;padding:.7em 1.3em;display:flex;gap:1.3em;align-items:center;font-size:14.5px;flex-wrap:wrap}
@@ -95,7 +96,7 @@ figcaption{color:var(--muted);font-size:.9em;margin-top:.7em;padding-top:.55em;b
 .doc-top .kicker{font-size:.82em;font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
 .doc-top h1{margin:.15em 0 .5em;border:none}
 .doc-top .pdf{display:inline-flex;align-items:center;gap:.4em;font-weight:600;font-size:.92em;
-  background:var(--accent);color:#fff;padding:.5em .95em;border-radius:999px;text-decoration:none}
+  background:var(--accent);color:var(--on-accent);padding:.5em .95em;border-radius:999px;text-decoration:none}
 .doc-top .pdf:hover{filter:brightness(1.06)}
 .toc{margin:1.8em 0;border:1px solid var(--rule);border-radius:12px;padding:1em 1.2em;background:var(--bg-soft)}
 .toc .toc-h{font-size:.8em;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:.4em}
@@ -115,7 +116,7 @@ figcaption{color:var(--muted);font-size:.9em;margin-top:.7em;padding-top:.55em;b
 .hero p.lede{font-size:clamp(16px,1.4vw,19px);color:var(--muted);max-width:680px;margin:0 auto 1.4em}
 .hero .actions{display:flex;gap:.7em;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-block;padding:.65em 1.3em;border-radius:999px;font-weight:600;text-decoration:none;font-size:.96em}
-.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{filter:brightness(1.06)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}.btn.primary:hover{filter:brightness(1.06)}
 .btn.ghost{border:1px solid var(--rule);color:var(--fg)}.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
 
 .section{max-width:980px;margin:0 auto;padding:1.4em 1.3em}
@@ -144,7 +145,7 @@ figure{content-visibility:auto;contain-intrinsic-size:1px 340px}
 /* 低階裝置 / 減動效 / 省資料 / 探針掉幀 → 剝除昂貴效果（模糊、動畫、位移、陰影），省電省 CPU */
 html.lowfx *,html.lowfx *::before,html.lowfx *::after{animation:none!important;transition:none!important}
 html.lowfx{scroll-behavior:auto}
-html.lowfx .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+html.lowfx .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
 html.lowfx .card,html.lowfx pre{box-shadow:none}
 html.lowfx .card:hover{transform:none;box-shadow:0 0 0 1px var(--accent)}
 html.lowfx .btn.primary:hover,html.lowfx .doc-top .pdf:hover{filter:none}
@@ -155,17 +156,23 @@ html.lowfx .btn.primary:hover,html.lowfx .doc-top .pdf:hover{filter:none}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
 @media (prefers-reduced-data: reduce){
-  .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+  .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
 }
 
 /* ──────────── 響應式排版 ──────────── */
+/* 中頻寬（641–900px）：收斂 nav，避免多層換行（DESIGN.md §17 Mid-width nav） */
+@media (min-width:641px) and (max-width:900px){
+  .nav .in{gap:.85em;row-gap:.35em;font-size:13.5px;padding:.6em 1.1em}
+}
 @media (max-width:640px){
   main{padding:1.8em 1.05em 4em}
   .hero{padding:2.2em 1.05em .6em}
   .section,.foot{padding-left:1.05em;padding-right:1.05em}
   h2{margin-top:1.6em}
   .doc-top{padding:1.1em 1.15em}
-  .nav .in{gap:.85em;font-size:13.5px}
+  .nav .in{gap:.85em;row-gap:.35em;font-size:13.5px;padding:.55em 1.05em}
+  /* 觸控目標 ≥44px（DESIGN.md §17 Accessibility） */
+  .reader-mode-toggle,.nav .language-switcher,.scheme-toggle{min-height:44px;display:inline-flex;align-items:center}
 }
 
 /* 來源註腳回跳鍵（↩ 跳回內文第一次引用處） */
@@ -216,6 +223,41 @@ body.dev .callout{border-radius:0 8px 8px 0}
 .status-pill.claim{color:var(--status-claim)}
 .status-pill.verifiable{color:var(--status-verifiable)}
 
+/* ── Color scheme：dark token 覆寫（DESIGN.md §4.5／§20）───────────────────
+   純呈現層：不改 claim 語氣、來源可見度層級、callout 語意。
+   狀態由 head 早期 script 解析（localStorage['pcc-color-scheme'] 優先，否則跟隨系統）；
+   無 JS＝light。PDF 管線（base.css/theme-*.css）不含本節，PDF 一律亮色。 */
+html[data-color-scheme="dark"]{color-scheme:dark;
+  --bg:#0f1216;--bg-soft:#151a21;--fg:#e8eaf0;--muted:#9aa3b2;--rule:#2a303c;
+  --accent:#7c9eff;--accent-2:#60a5fa;--accent-soft:#182440;--accent-ink:#c9d7ff;
+  --on-accent:#10131a;--code-bg:#1a2130;--code-fg:#b7c7ff;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.35);
+  --callout-boundary-bg:#1a222d;--callout-boundary-border:#8fa3bb;
+  --callout-warning-bg:#2e2210;--callout-warning-border:#e8a33d;
+  --callout-mis-bg:#301a22;--callout-mis-border:#f27d93;
+  --status-claim:#9fb0c4;--status-verifiable:#3ecfba}
+html[data-color-scheme="dark"] body.dev{--accent:#7c9eff;--accent-2:#60a5fa;--accent-soft:#182440;--accent-ink:#c9d7ff}
+html[data-color-scheme="dark"] body.power{--accent:#b39dfc;--accent-2:#a78bfa;--accent-soft:#241b3e;--accent-ink:#e2d8ff}
+html[data-color-scheme="dark"] body.general{--accent:#ff9e66;--accent-2:#fbbf24;--accent-soft:#33220f;--accent-ink:#ffd3b3}
+/* 首頁卡片頂條在暗底提亮，維持三受眾辨識度 */
+html[data-color-scheme="dark"] .card.dev{--c1:#7c9eff;--c2:#8fb3ff}
+html[data-color-scheme="dark"] .card.power{--c1:#b39dfc;--c2:#c9b8ff}
+html[data-color-scheme="dark"] .card.general{--c1:#ff9e66;--c2:#fbbf24}
+
+/* scheme toggle（nav，全站每頁）：切換亮/暗，aria-pressed=dark */
+.scheme-toggle{font:inherit;font-size:1em;line-height:1;cursor:pointer;color:var(--muted);
+  background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:.3em .55em;
+  transition:color .15s,border-color .15s,background .15s}
+.scheme-toggle:hover,.scheme-toggle:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);outline:none}
+
+/* skip link：視覺隱藏、鍵盤 focus 時顯示（DESIGN.md §17 Accessibility） */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:var(--on-accent);
+  padding:.6em 1.1em;border-radius:0 0 12px 0;font-weight:700;text-decoration:none}
+.skip-link:focus{left:0}
+
+/* focus-visible 兜底：:where 保持零特異性，不覆蓋已自帶 focus 樣式的元件 */
+:where(a,button,summary,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 /* ── 閱讀模式 / 查核模式（Reading / Audit mode）────────────────────────────
    Reading：正文優先，來源／邊界標記降低干擾（不消失）。
    Audit：來源、邊界、誤解、限制、metadata 明顯浮出，便於查核 claim↔source。
@@ -229,17 +271,17 @@ body.dev .callout{border-radius:0 8px 8px 0}
 .reader-mode-toggle::before{content:"📖 ";font-size:.95em}
 .reader-mode-toggle:hover,.reader-mode-toggle:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
 
-/* ---- Reading mode：來源／次要元素退到背景 ---- */
-html[data-reader-mode="reading"] .fnref a{opacity:.55;font-weight:500;
-  border-color:color-mix(in srgb,var(--accent) 18%,transparent);
-  background:color-mix(in srgb,var(--accent) 5%,transparent);box-shadow:none}
+/* ---- Reading mode：來源／次要元素退到背景（有效對比須 ≥3:1，DESIGN.md §19）---- */
+html[data-reader-mode="reading"] .fnref a{opacity:.7;font-weight:500;
+  border-color:color-mix(in srgb,var(--accent) 26%,transparent);
+  background:color-mix(in srgb,var(--accent) 8%,transparent);box-shadow:none}
 html[data-reader-mode="reading"] .callout-boundary,
 html[data-reader-mode="reading"] .callout-misconception,
 html[data-reader-mode="reading"] .callout-warning{opacity:.86}
 html[data-reader-mode="reading"] .status-pill{opacity:.8;font-weight:600}
 
 /* ---- Audit mode：來源／邊界／限制浮出 ---- */
-html[data-reader-mode="audit"] .reader-mode-toggle{color:#fff;background:var(--accent);border-color:var(--accent)}
+html[data-reader-mode="audit"] .reader-mode-toggle{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
 html[data-reader-mode="audit"] .reader-mode-toggle::before{content:"🔍 "}
 html[data-reader-mode="audit"] .reader-mode-hint{color:var(--accent-ink);font-weight:600}
 /* source pill 一眼可掃描 */

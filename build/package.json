@@ -1,6 +1,6 @@
 {
   "name": "pcc-privacy-explainers-build",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "PCC 隱白皮書 build pipeline：md → html → pdf（Chrome via playwright-core）",

@@ -257,3 +257,25 @@
 - **debug banner**：`?debug=1` 顯示 `mode / lang / sourceRefs / callouts / version / commit`；**預設關閉**、僅該 query 顯示、**無外部請求／analytics**。
 - **安全**：未動 `content/knowledge-base.md`、`sources/*`（`git diff v1.0.0` 仍空）；英文圖文字為繁中圖的對齊翻譯，無新 claim、無弱化限制語；未新增 npm 依賴。
 - **新增 build scripts**：`i18n:svg`（產英文圖）、`debug:web`（Web 全域 debug）。
+
+---
+
+## Task 08 — 設計系統稽核（2026-07-04，對應 v2.1.0）
+
+> 依 `tasks/08-design-system-audit.md`，於「v2.1 Web 可讀性與跨裝置 pass（dark mode＋對比＋中頻寬 nav＋a11y）」之後執行。
+> 範圍：**只動 Web 呈現層**（`design/site.css`、`build/build-html.mjs`、`build/debug-web.mjs`）與文件（DESIGN.md §4.5/§13/§17/§19/§20、component-contract、readability）。**未動** `content/**`、`sources/**`、`assets/**`、`design/base.css`、`design/theme-*.css`、`build/md2html.mjs`——PDF 管線架構上不受影響。
+
+- [x] `DESIGN.md` 先行更新且與 CSS 相符（§4.5 dark tokens 表逐值對應 `site.css` 覆寫塊；§20 行為規格與 head script／toggle JS 一致）。
+- [x] CSS 改動遵循既有 design tokens 與受眾模式（dark 為 token 覆寫；三受眾 accent 各有暗色版本；新增 `--on-accent` 取代硬編碼 `#fff`；未新增第二套尺標）。
+- [x] 來源標示與 claim 可追溯性未受損——**強化**：Reading 模式 source pill 有效對比由 2.61:1 → **3.57:1（light）／4.15:1（dark）**（≥3:1 新驗收線，DESIGN §19）。
+- [x] Web UI 未模仿 Apple 官方頁面；暗色低彩度、無霓虹發光（§4.4 克制原則）。
+- [x] 視覺強調未加強技術宣稱（純呈現層；audit 模式高亮語意不變）。
+- [x] 無障礙：`.skip-link`（12 頁全有，跳 `#main`）；mobile 觸控目標 reader-toggle／language-switcher／scheme-toggle 實測皆 **44px**；`:where(...):focus-visible` 全域兜底（零特異性，不覆蓋既有 focus 樣式）。
+- [x] 兩方案 × 兩模式（4 組合）實測：正文對比 dark 15.61:1／light 17.76:1；audit 模式 boundary callout 於暗色 6px 框＋語意色淡底正確浮出；跨頁持久化（localStorage）與「未手動選擇時跟隨系統」雙向驗證通過。
+- [x] 中頻寬（641–900px）nav 收斂；mobile nav `row-gap` 整理，390px 實測兩行整齊。
+- [x] `build/debug-web.mjs` 擴充並通過：12 頁皆含 scheme toggle／skip link／`data-color-scheme`；site.css 含 dark tokens／`.scheme-toggle`／`.skip-link`（12/12 CSS checks）。
+- [x] PDF 不受影響：未動 PDF 管線檔案；PDF 無 scheme toggle、一律亮色（DESIGN §20）。
+
+**已知限制**：D／M／G 系列 SVG 為亮色資產，暗色下圖卡內為白底圖（assets/ 屬本輪禁改範圍；如需暗色圖屬另一波 asset 工作，暫維持與 PDF 一致的亮色圖）。
+
+**結果**：通過。底線逐條驗收——source-ref 可見度**提升**未降；status／callout 誠實醒目未弱化；未仿 Apple。

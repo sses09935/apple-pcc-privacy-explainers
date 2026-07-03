@@ -56,6 +56,8 @@ PDF（`build/md2html.mjs`）與 Web（`build/build-html.mjs`）皆解析同一�
 | `.reader-tools` | 閱讀工具列容器（如模式切換） | 包裹 reader/check 控制 | 遮蔽或弱化來源標示 | —（Web） | ✅ | 同名；位置／語意一致 |
 | `.reader-mode-toggle` | 閱讀／查核模式切換 | 切換來源高亮（查核模式） | 用「查核模式」改變事實，而非只改呈現 | —（Web） | ✅ | 同名；查核模式只高亮 `.source-ref`，不改內容 |
 | `.language-switcher` | 繁中 ↔ 英文語言切換 | nav 右側、CTA 前；連到**對應語言的同一頁** | 只連回首頁、或隱藏到看不見 | —（Web） | ✅ | 同名；必須連對應頁、語意與位置一致 |
+| `.scheme-toggle` | 亮／暗色彩方案切換（`DESIGN.md` §4.5／§20） | nav（language switcher 前）、全站每頁；手動選擇持久化、未選擇跟隨系統 | 用暗色弱化來源／邊界可見度；做成霓虹發光 | —（PDF 一律亮色） | ✅ | 同名；語意＝純呈現層切換，兩 repo 一致 |
+| `.skip-link` | 鍵盤跳至內容（`#main`） | 每頁 `<body>` 第一個可 focus 元素；視覺隱藏、focus 顯示 | 永久顯示、或移除導致鍵盤使用者困住 | —（Web） | ✅ | 同名 |
 | `.toc` | 章節目錄 | 長文導覽 | 自動編號疊加既有章節編號（歷史雷區） | —（PDF 走分頁） | ✅ | 同名 |
 | `.toc-group` | 目錄分組（章 → 節） | 把長 TOC 分群（快速理解／邊界／技術驗證／誤解／來源／附錄） | 改變章節結構或含義 | — | ⚠️ Proposed（現為扁平 `.toclist`＋mobile 收合） | 同名；分群標籤兩 repo 對齊 |
 | `.table-wrap` | 表格溢出包裹（mobile 橫向捲動／長表跨頁） | 任何寬表 | 用表格擠入超過來源支持的細節 | ✅（表格樣式） | ✅（`.tablewrap`） | 命名 `.table-wrap` |
@@ -73,6 +75,8 @@ PDF（`build/md2html.mjs`）與 Web（`build/build-html.mjs`）皆解析同一�
 | `.reader-route-card` | `.card` | Alias |
 | `.reader-tools` / `.reader-mode-toggle` / `.reader-mode-hint` | Web 閱讀／查核模式切換；切換 `<html data-reader-mode>`＋localStorage 持久化（見 §7） | Implemented |
 | `.language-switcher` | 新增（雙語 pass，繁中 ↔ 英文 nav 切換） | Implemented |
+| `.scheme-toggle` | 新增（v2.1 pass）：切換 `<html data-color-scheme>`＋`localStorage['pcc-color-scheme']`；未手動選擇時跟隨系統 | Implemented |
+| `.skip-link` | 新增（v2.1 pass）：視覺隱藏、focus 顯示，跳至 `#main` | Implemented |
 | `.toc` | `.toc` / `.toclist` / `.toc-h`（＋mobile 收合） | Implemented |
 | `.toc-group` | 尚未分群（扁平 `.toclist`） | Proposed |
 | `.table-wrap` | `.tablewrap` | Alias |

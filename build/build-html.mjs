@@ -64,6 +64,7 @@ const UI = {
     siteDesc: '繁體中文 Apple Private Cloud Compute 隱私解說：以 Apple 官方來源為唯一依據，提供開發者、AI 使用者與非技術讀者三種版本。',
     brand: ['PCC', '·', '隱私解說'], navDev: '開發者', navAi: 'AI 使用者', navGen: '大眾', navSrc: '來源', cta: 'GitHub ↗',
     switchLabel: 'English', switchAria: '切換到英文版',
+    schemeToDark: '切換到深色模式', schemeToLight: '切換到淺色模式', skipLabel: '跳到內容',
     footDisclaimer: '非 Apple 官方出版品，與 Apple Inc. 無隸屬關係。只引用 Apple 官方來源。授權 Apache-2.0。',
     footSrc: '原始碼', footAll: '所有來源', footVer: '版本紀錄', footUpdated: '最後更新', footVersion: '版本', footLang: '語言', langName: '繁體中文',
     tocTitle: '章節', pdfLabel: pdf => `⬇ 下載 PDF（${pdf}）`,
@@ -98,6 +99,7 @@ const UI = {
     siteDesc: 'A source-bounded explainer of Apple Private Cloud Compute privacy, citing Apple official sources only, in developer, AI-user and general editions. English is a source-aligned translation of the Traditional Chinese source text.',
     brand: ['PCC', '·', 'Privacy Explainer'], navDev: 'Developer', navAi: 'AI user', navGen: 'General', navSrc: 'Sources', cta: 'GitHub ↗',
     switchLabel: '繁體中文', switchAria: 'Switch to Traditional Chinese',
+    schemeToDark: 'Switch to dark mode', schemeToLight: 'Switch to light mode', skipLabel: 'Skip to content',
     footDisclaimer: 'Not an official Apple publication; not affiliated with Apple Inc. Cites Apple official sources only. Licensed under Apache-2.0.',
     footSrc: 'Source', footAll: 'All sources', footVer: 'Versions', footUpdated: 'Last updated', footVersion: 'Version', footLang: 'Language', langName: 'English',
     tocTitle: 'Sections', pdfLabel: pdf => `⬇ Download PDF (${pdf})`,
@@ -143,6 +145,9 @@ function nav(active, lang, switchHref) {
     ${link('general.html', t.navGen, 'general')}
     ${link('sources.html', t.navSrc, 'sources')}
     <span class="spacer"></span>
+    <button type="button" class="scheme-toggle" aria-pressed="false"
+      data-to-dark="${esc(t.schemeToDark)}" data-to-light="${esc(t.schemeToLight)}"
+      aria-label="${esc(t.schemeToDark)}" title="${esc(t.schemeToDark)}">🌙</button>
     <a class="language-switcher" href="${switchHref}" aria-label="${t.switchAria}">${t.switchLabel}</a>
     <a class="cta" href="${GH}">${t.cta}</a>
   </div></nav>`;
@@ -157,7 +162,7 @@ function shell({ cls, title, body, active, wide, out = '', desc, lang }) {
   // 語言切換連到對應頁面（index：out=''）
   const switchHref = P.other + out;
   const navHtml = nav(active, lang, switchHref);
-  return `<!doctype html><html lang="${P.htmlLang}" data-reader-mode="reading"><head><meta charset="utf-8">
+  return `<!doctype html><html lang="${P.htmlLang}" data-reader-mode="reading" data-color-scheme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
@@ -182,10 +187,17 @@ d.classList.add(low?'lowfx':(high?'hifx':'midfx'));
 if(!low){var k=0,t0=performance.now();requestAnimationFrame(function loop(t){k++;if(t-t0<480){requestAnimationFrame(loop);}
 else if(k/((t-t0)/1000)<45){d.classList.remove('hifx','midfx');d.classList.add('lowfx');}});}})();</script>
 <script>/* reader/audit mode 早期套用（讀 localStorage，避免切換閃爍）；無 JS 時靜態預設 reading */
-(function(){try{if(localStorage.getItem('pcc-reader-mode')==='audit')document.documentElement.setAttribute('data-reader-mode','audit');}catch(e){}})();</script></head>
+(function(){try{if(localStorage.getItem('pcc-reader-mode')==='audit')document.documentElement.setAttribute('data-reader-mode','audit');}catch(e){}})();</script>
+<script>/* color scheme 早期解析（DESIGN.md §20）：手動選擇（localStorage）優先，否則跟隨系統；paint 前套用避免閃爍；無 JS＝light */
+(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('pcc-color-scheme');}catch(e){}
+var mq=matchMedia('(prefers-color-scheme: dark)');
+d.setAttribute('data-color-scheme',(s==='dark'||s==='light')?s:(mq.matches?'dark':'light'));
+if(mq.addEventListener)mq.addEventListener('change',function(e){var v=null;try{v=localStorage.getItem('pcc-color-scheme');}catch(_){}
+if(v!=='dark'&&v!=='light')d.setAttribute('data-color-scheme',e.matches?'dark':'light');});})();</script></head>
 <body class="${cls}">
+<a class="skip-link" href="#main">${t.skipLabel}</a>
 ${navHtml}
-${wide ? body : `<main>${body}</main>`}
+${wide ? `<div id="main">${body}</div>` : `<main id="main">${body}</main>`}
 <div class="foot">${t.footDisclaimer}
 · <a href="${GH}">${t.footSrc}</a> · <a href="sources.html">${t.footAll}</a> · <a href="versions.html">${t.footVer}</a><br>
 ${t.footUpdated}：${BUILD.date}${BUILD.hash ? ` · <a href="${GH}/commit/${BUILD.hash}">${BUILD.hash}</a>` : ''}${VERSION ? ` · ${t.footVersion} <a href="${GH}/releases/tag/${VERSION}">${VERSION}</a>` : ''} · ${t.footLang}：${t.langName}</div>
@@ -193,8 +205,16 @@ ${t.footUpdated}：${BUILD.date}${BUILD.hash ? ` · <a href="${GH}/commit/${BUIL
 <script>/* debug banner：僅 ?debug=1 顯示，無外部請求、無 tracking；預設關閉 */
 (function(){if(!/[?&]debug=1(&|$)/.test(location.search))return;var el=document.getElementById('pcc-debug');if(!el)return;
 function n(s){return document.querySelectorAll(s).length;}
-el.textContent='PCC debug · mode='+(document.documentElement.getAttribute('data-reader-mode')||'-')+' · lang='+(document.documentElement.lang||'-')+' · sourceRefs='+n('.fnref')+' · callouts='+n('.callout')+' · version=${VERSION || '-'} · commit=${BUILD.hash || '-'}';
+el.textContent='PCC debug · mode='+(document.documentElement.getAttribute('data-reader-mode')||'-')+' · scheme='+(document.documentElement.getAttribute('data-color-scheme')||'-')+' · lang='+(document.documentElement.lang||'-')+' · sourceRefs='+n('.fnref')+' · callouts='+n('.callout')+' · version=${VERSION || '-'} · commit=${BUILD.hash || '-'}';
 el.hidden=false;})();</script>
+<script>/* scheme toggle（DESIGN.md §20）：切換亮/暗並持久化；同步 aria-pressed／label／圖示 */
+(function(){var d=document.documentElement,b=document.querySelector('.scheme-toggle');if(!b)return;
+function render(){var dark=d.getAttribute('data-color-scheme')==='dark';
+b.textContent=dark?'☀️':'🌙';var lbl=dark?b.dataset.toLight:b.dataset.toDark;
+b.setAttribute('aria-pressed',dark?'true':'false');b.setAttribute('aria-label',lbl);b.setAttribute('title',lbl);}
+render();
+b.addEventListener('click',function(){var next=d.getAttribute('data-color-scheme')==='dark'?'light':'dark';
+d.setAttribute('data-color-scheme',next);try{localStorage.setItem('pcc-color-scheme',next);}catch(e){}render();});})();</script>
 </body></html>`;
 }
 
@@ -362,10 +382,12 @@ function gitTags() {
 }
 
 const VERSION_NOTES = {
+  'v2.1.0': 'Web 可讀性與跨裝置更新（純呈現層、Web only）：新增亮／暗色彩方案（nav 切換鈕＋跟隨系統、localStorage 持久、三受眾 accent 暗色版本）；Reading 模式來源 pill 有效對比強化至 ≥3:1；無障礙收尾（skip link、mobile 44px 觸控目標、focus-visible 兜底）；中頻寬 nav 收斂；修正繁中 PDF 下載連結。PDF 與核心事實層同 v2.0.0。',
   'v2.0.0': '整併 v1.0.0 以來的雙語、可讀性設計系統與查核模式工作為現行 canonical 版本：新增英文版（Web `/en/`＋6 份雙語 PDF）、繁中 ↔ 英文語言切換、source-aligned 翻譯治理與術語表；統一 PDF/Web 可讀性設計系統（callout 五型、source pill、章首先講結論／誤解／takeaway）；Reading/Audit 兩模式（查核模式高亮來源與邊界，localStorage 持久）；英文圖表（`assets/**/en/`）；opt-in `?debug=1` debug banner 與 `build/debug-web.mjs`。DESIGN.md 升為人類＋AI-agent 設計 source of truth，新增 design references（design.md／OpenKnowledge／MkDocs／GOV.UK／Primer／USWDS）與 knowledge governance；footer／版本 metadata 對齊 apple-afm3-explainers 版本線。技術事實、KB 與所有來源自 v1.0.0 起零變動。',
   'v1.0.0': '三份解說 PDF + Web 站台（Firebase 正規站 + GitHub Pages 鏡像）；單一事實庫逐條附 Apple 官方來源、來源索引、內文↔來源雙向註腳；CI 自動稽核 + 防漂移部署；SEO；Apache-2.0。',
 };
 const VERSION_NOTES_EN = {
+  'v2.1.0': 'Web readability and cross-device update (presentation-only, Web only): light/dark color schemes (nav toggle + follow-system, persisted in localStorage, dark accent variants for all three audiences); reading-mode source-pill effective contrast raised to ≥3:1; accessibility polish (skip link, 44px touch targets on mobile, focus-visible fallback); mid-width nav cleanup; fixed zh-Hant PDF download links. PDFs and the fact layer are unchanged from v2.0.0.',
   'v2.0.0': 'Consolidates the bilingual, readability design-system and audit-mode work since v1.0.0 into the current canonical release: English editions (Web `/en/` + 6 bilingual PDFs), TC ↔ EN language switching, source-aligned translation governance and a term map; a unified PDF/Web readability design system (five callout types, source pill, section summaries / misconception / takeaway); Reading/Audit modes (audit highlights sources and boundaries, persisted in localStorage); English diagrams (`assets/**/en/`); an opt-in `?debug=1` banner and `build/debug-web.mjs`. DESIGN.md upgraded into a human + AI-agent design source of truth with design references (design.md / OpenKnowledge / MkDocs / GOV.UK / Primer / USWDS) and knowledge governance; footer/version metadata aligned with the apple-afm3-explainers release line. Technical facts, KB and all sources unchanged since v1.0.0.',
   'v1.0.0': 'Three audience PDFs + web site (Firebase canonical + GitHub Pages mirror); single knowledge base with per-claim Apple official sources, source index, two-way footnotes; CI audits + anti-drift deploy; SEO; Apache-2.0.',
 };
