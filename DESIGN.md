@@ -21,7 +21,7 @@
 ### Project identity
 
 - **系列**：Apple AI Explainers Series——一組**獨立、受眾化、來源導向**的繁體中文解說，說明 Apple 在 AI 上的隱私工程。
-- **本專題**：PCC（Private Cloud Compute）私有雲端運算。規劃中的姊妹專題（如 **AFM3**）會共用同一套設計語言，但**知識庫各自獨立**（見 §15、[`docs/KNOWLEDGE_GOVERNANCE.md`](docs/KNOWLEDGE_GOVERNANCE.md) §7）。
+- **本專題**：PCC（Private Cloud Compute）私有雲端運算。姊妹專題（如 **AFM3**，[apple-afm3-explainers](https://github.com/sses09935/apple-afm3-explainers)，已公開）會共用同一套設計語言，但**知識庫各自獨立**（見 §15、[`docs/KNOWLEDGE_GOVERNANCE.md`](docs/KNOWLEDGE_GOVERNANCE.md) §7）。
 - **主題軸**：privacy（隱私）／ trust（信任）／ verification（驗證）／ boundary（邊界）。
 - **雙語**：支援繁體中文與英文雙語輸出（PDF + Web）；繁中為 source-of-record，英文為 source-aligned translation（見 §18、[`docs/I18N.md`](docs/I18N.md)）。
 - **非官方**：本系列**非 Apple 官方出版品**，與 Apple Inc. 無隸屬關係，**不複製 Apple 官方視覺識別**。
@@ -34,7 +34,7 @@
 4. **source-bounded**：呈現不得越過來源邊界；視覺不得把宣稱講得比來源更強。
 5. **可查核**：來源標示是內容的一部分；claim → source 永遠可追溯（見 [`docs/KNOWLEDGE_GOVERNANCE.md`](docs/KNOWLEDGE_GOVERNANCE.md)）。
 6. **可由 AI agent 安全維護**：本檔＋component contract＋knowledge governance 讓 agent 能在不動事實的前提下安全改呈現。
-7. **可與 AFM3 對齊**：預留共用元件命名與 component contract，與規劃中的姊妹 repo 對齊；但知識庫各自獨立。
+7. **可與 AFM3 對齊**：預留共用元件命名與 component contract，與姊妹 repo（`apple-afm3-explainers`，已公開）對齊；但知識庫各自獨立。
 8. **不仿 Apple**：不模仿 Apple 官方頁面或視覺識別。
 9. **不行銷化、不誇大官方文件**：克制、教育白皮書調性，不做 hype deck 或無條件保證宣傳品；不把官方沒說的說滿。
 

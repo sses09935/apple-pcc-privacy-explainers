@@ -107,7 +107,7 @@ This repo borrows the knowledge-governance idea of an agent-friendly, Markdown-f
 
 ## 7. 與 AFM3 維持設計語言一致、但知識邊界分離
 
-本系列（**Apple AI Explainers**）規劃中的姊妹專案 **AFM3** 將共用同一套**設計語言與元件命名**，但**知識庫各自獨立**。
+本系列（**Apple AI Explainers**）的姊妹專案 **AFM3**（[apple-afm3-explainers](https://github.com/sses09935/apple-afm3-explainers)，已公開）共用同一套**設計語言與元件命名**，但**知識庫各自獨立**。
 
 - **共用**：`DESIGN.md` 的呈現規則、design tokens 對應關係、[`design/component-contract.md`](../design/component-contract.md) 的元件規範名稱、受眾密度模型、來源／狀態的呈現紀律。
 - **不共用**：claim、source-index、source-map、來源解讀、不確定性標籤——PCC 與 AFM3 各自維護，**不得跨 repo 搬移或合併**。

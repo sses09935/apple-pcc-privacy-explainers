@@ -1,13 +1,13 @@
 # PCC Privacy Explainers
 
-**Apple AI Explainers Series** 的獨立 **PCC 專題** repo。把 Apple **Private Cloud Compute（PCC，私有雲端運算）** 在「AI 隱私」上做的事，
+**Apple AI Explainers Series**（非 Apple 官方系列）的獨立 **PCC 專題** repo。把 Apple **Private Cloud Compute（PCC，私有雲端運算）** 在「AI 隱私」上做的事，
 做成 **三份受眾不同的解說**（PDF + Web，**繁體中文與英文雙語**）。每份都回答三個問題：**為何要做 / 如何做到 / 做到了代表什麼**。
 
 > 繁中為 source-of-record，英文為 **source-aligned translation**——英文版不新增繁中或來源沒有支持的 claim。本 repo 的核心原則是 **source-bounded explanation**，不把推論寫成事實。
 
 [![CI](https://github.com/sses09935/apple-pcc-privacy-explainers/actions/workflows/ci.yml/badge.svg)](https://github.com/sses09935/apple-pcc-privacy-explainers/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v2.0.0-blue.svg)](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest)
+[![Release](https://img.shields.io/github/v/release/sses09935/apple-pcc-privacy-explainers)](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest)
 
 > 非 Apple 官方出版品，與 Apple Inc. 無隸屬關係。只引用 Apple 官方來源。授權 Apache-2.0。
 
@@ -18,18 +18,18 @@
 本 repo 同時提供**繁體中文與英文**的 PDF 與 Web 版本，共用同一套設計系統與事實庫。
 
 - **Web**：繁中在站根（`/developer.html` …），英文在 `/en/`（`/en/developer.html` …）；每頁右上角可一鍵切換語言，且**連到對應頁面**而非首頁。
-- **PDF**：6 份 = 3 受眾 × 2 語言。繁中沿用既有檔名（`PCC-開發者版.pdf` 等）；英文為 `PCC-Developer-EN.pdf`、`PCC-AI-User-EN.pdf`、`PCC-General-Public-EN.pdf`。
+- **PDF**：6 份 = 3 受眾 × 2 語言。本地 build 產出中文檔名（`PCC-開發者版.pdf` 等，見 `build/render.config.json`）；Release asset 使用 ASCII 檔名（`PCC-*-zh-Hant.pdf` 與 `PCC-*-EN.pdf`），因 GitHub release asset 不宜使用非 ASCII 檔名。
 - **治理**：繁中為 source-of-record，英文為 source-aligned translation；翻譯紀律見 [`docs/I18N.md`](docs/I18N.md)，術語對照見 [`docs/BILINGUAL_TERMS.md`](docs/BILINGUAL_TERMS.md)。英文版**不得新增繁中或來源沒有支持的技術 claim**，且保留所有 limitation／uncertainty／來源邊界語氣。
 
 ## 先看哪一份？
 
-| 你是誰 | 建議閱讀（點擊下載最新版） | 目的 |
-|---|---|---|
-| 工程師 / 安全研究員 | **[PCC-Developer.pdf](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest/download/PCC-Developer.pdf)** | 看威脅模型、attestation、VRE 驗證 |
-| AI 工具重度使用者 | **[PCC-AI-User.pdf](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest/download/PCC-AI-User.pdf)** | 判斷 PCC 對個人隱私的實際意義 |
-| 非技術讀者 | **[PCC-General-Public.pdf](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest/download/PCC-General-Public.pdf)** | 用比喻理解 Apple 為何需要 PCC |
+| 你是誰 | 繁體中文 | English | 目的 |
+|---|---|---|---|
+| 工程師 / 安全研究員 | **[PCC-Developer-zh-Hant.pdf](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest/download/PCC-Developer-zh-Hant.pdf)** | [PCC-Developer-EN.pdf](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest/download/PCC-Developer-EN.pdf) | 看威脅模型、attestation、VRE 驗證 |
+| AI 工具重度使用者 | **[PCC-AI-User-zh-Hant.pdf](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest/download/PCC-AI-User-zh-Hant.pdf)** | [PCC-AI-User-EN.pdf](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest/download/PCC-AI-User-EN.pdf) | 判斷 PCC 對個人隱私的實際意義 |
+| 非技術讀者 | **[PCC-General-Public-zh-Hant.pdf](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest/download/PCC-General-Public-zh-Hant.pdf)** | [PCC-General-Public-EN.pdf](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest/download/PCC-General-Public-EN.pdf) | 用比喻理解 Apple 為何需要 PCC |
 
-> 以上連結指向最新 [Release](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest)。也可在 repo 的 `dist/`（中文檔名）直接瀏覽原檔。
+> 以上連結指向最新 [Release](https://github.com/sses09935/apple-pcc-privacy-explainers/releases/latest)。PDF 一律由 Releases 提供；`dist/` 為本地 build 產物，不進版控。
 
 ## 這份文件不主張什麼
 
@@ -48,7 +48,7 @@
 | 受眾差異 | `content/audiences/*` + theme CSS |
 | 視覺／圖 | `design/*` + `assets/` |
 
-規則由 [`AGENTS.md`](AGENTS.md) 的 11 條不變式強制執行。完整計畫見 [`docs/PLAN.md`](docs/PLAN.md)。
+規則由 [`AGENTS.md`](AGENTS.md) 的 11 條不變式強制執行。完整計畫見 [`docs/PLAN.md`](docs/PLAN.md)（歷史計畫存檔）。
 
 ## 設計系統（Design system）
 
@@ -92,9 +92,9 @@ docs/        PLAN.md（完整計畫）、GLOSSARY.md（術語表）、wiki/（cl
 sources/     source-index.md（唯一來源清單）、source-map.md（claim→S0X）、primary/（頁面存檔）
 content/     knowledge-base.md（唯一事實庫）、audiences/（受眾規格）、drafts/（三份草稿）
 design/      base.css + theme-*.css + diagrams.md + diagram-style.md + component-contract.md
-assets/      diagrams/（D1–D8 SVG）、illustrations/（M1–M3 + G 系列大眾版插圖）
+assets/      diagrams/（D1–D8 SVG，含 en/ 英文版）、illustrations/（M1–M3 + G 系列插圖，含 en/）
 build/       build.mjs、md2html.mjs、render.config.json、smoke/cjk-test.html
-dist/        產出的三份 PDF
+dist/        本地產出的 6 份雙語 PDF（gitignored；公開下載走 Releases）
 tasks/       每階段一支提示（00–07）＋ 稽核任務（08 設計系統、09 claim wiki）
 ```
 
@@ -103,9 +103,9 @@ tasks/       每階段一支提示（00–07）＋ 稽核任務（08 設計系�
 > 詳見 `docs/PLAN.md` §6（設計系統）、§7（管線）。
 
 ```bash
-npm install            # 安裝 Playwright 等相依
+npm --prefix build install   # 安裝相依（root 沒有 package.json，依賴都在 build/）
 # CJK 字型：macOS 可用系統內建 PingFang TC；Linux/CI 需安裝 Noto Sans/Serif CJK TC
-node build/build.mjs   # md → html → dist/*.pdf
+node build/build.mjs         # md → html → dist/*.pdf（6 份雙語；需本機 Chrome）
 ```
 
 ### 網站與品質關卡
@@ -114,15 +114,21 @@ npm --prefix build run build:html   # 產生 site/（Firebase 靜態站）
 npm --prefix build run qa           # 稽核：來源純度 + 引用完整性 + 來源 schema
 npm --prefix build run deploy       # 防漂移部署：須 commit 且 == origin/main，重建+QA 後才部署 Firebase
 ```
-> **部署**：`deploy` 在 commit 且 `HEAD == origin/main`、重建 + QA 通過後，才把 **Firebase** 部署到同一個 commit（固定 `--project apple-pcc-explainers`）。本 repo **無 GitHub Actions workflow**；QA 改為本地手動執行（`npm --prefix build run qa`）。
+> **部署**：`deploy` 在 commit 且 `HEAD == origin/main`、重建 + QA 通過後，才把 **Firebase** 部署到同一個 commit（固定 `--project apple-pcc-explainers`）。CI（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）於 push / PR 自動執行 QA（來源純度＋引用完整性＋schema）、site 與 PDF build 冒煙，並於 push 至 main 時部署 GitHub Pages 鏡像；Firebase 正規站為維護者手動部署。本地亦可隨時重跑 `npm --prefix build run qa`。
 
 ## 執行階段（Phase 0 → 7）
+> 本節與 `tasks/00–09` 為原始執行過程的歷史工作紀錄。
+
 - **Phase 0** 研究擷取 → `sources/source-map.md` + `primary/` 存檔
 - **Phase 1** 建事實庫 → `content/knowledge-base.md` + `docs/GLOSSARY.md`
 - **Phase 2** 定義受眾 → `content/audiences/*`
 - **Phase 3–5** 三份草稿（共用同一 KB，可並行）
 - **Phase 6** 設計與渲染 → `design/*` + `assets/*` + `build/*` + `dist/*.pdf`
 - **Phase 7** 稽核與引用查核 → `qa-report.md`
+
+## 版本線（Release line）
+
+本 repo 於 2026-06-30 重建為**單一 commit 歷史**，採兩點 canonical 版本：`v1.0.0`（初版歷史里程碑）與 `v2.0.0`（現行），兩個 tag 指向**同一個 baseline commit**，因此不存在 tag 間 git diff。本專案的「可追溯」指 **claim → source** 的逐條追溯（每條事實掛 `[S0X]` ＋ 三支稽核腳本），非 git 過程史。詳見 [`CHANGELOG.md`](CHANGELOG.md) 與 [Releases](https://github.com/sses09935/apple-pcc-privacy-explainers/releases)。
 
 ## 來源與授權
 - 內容僅引用 Apple 官方來源（`security.apple.com` 與 `github.com/apple/*`），清單見 `sources/source-index.md`。
