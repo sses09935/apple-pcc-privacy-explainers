@@ -135,6 +135,7 @@ npm --prefix build run deploy       # 防漂移部署：須 commit 且 == origin
 - 本 repo 為**獨立的科普／教育用途**說明文件，**非 Apple 官方出版品**，與 Apple Inc. 無隸屬關係。
 - "Apple"、"Private Cloud Compute" 等為 Apple Inc. 之商標，僅作指稱與說明之用。
 - Apple PCC 開源碼（`github.com/apple/security-pcc`）採 Apple 自有限用授權、**禁止再散布**，故**不包含**於本 repo；如需請逕至 Apple 官方取得。
+- 網站自託管 **Noto Sans TC** 字型（`design/fonts/noto-sans-tc/`，作為非 Apple 平台的 CJK 顯示兜底），採 **SIL Open Font License 1.1**（見 [`design/fonts/noto-sans-tc/OFL.txt`](design/fonts/noto-sans-tc/OFL.txt)）；網站不向任何第三方字型服務發出請求。
 
 ## 貢獻
 歡迎貢獻，但本專案對來源把關嚴格——**只接受有 Apple 官方來源的內容**，不收第三方推測或行銷話術。規則見 [`CONTRIBUTING.md`](CONTRIBUTING.md)。貢獻前請在本地跑 `npm --prefix build run qa`（來源純度、引用完整性、來源 schema）。

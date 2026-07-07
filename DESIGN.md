@@ -406,6 +406,9 @@ PCC Privacy Explainers 是一個**可稽核的繁體中文 AI 隱私解說專案
 | **Diagrams** | `.diagram-figure`（`figure`）圖卡框，圖與圖說綁定不跨頁切斷；規則見 `design/diagram-style.md`，不得新增 claim。 |
 | **Footer metadata** | 文末來源附錄＝可追溯 metadata；版本／commit／更新日／repo 在網站頁尾統一（PDF 以來源附錄與封面承載）。 |
 | **Language metadata** | PDF `<html lang>` 隨語言（zh-Hant / en，由 `build/md2html.mjs` 的 `lang` 參數）；檔名以語言後綴區分（繁中沿用既有名、英文 `PCC-*-EN.pdf`）。 |
+| **Measure（行長）** | 正文欄寬 `--measure: 150mm`（≈38–40 全形字／行；A4 淨寬直排 45 字過長）；英文版 `html:lang(en)` 行高收斂 1.52 並開啟 `hyphens:auto`（v2.2）。**動 measure 必重驗頁數區間**（28–40／14–22／12–18）。 |
+| **Navigation（導航）** | `page.pdf({ outline:true })`：h1–h3 自動生成 PDF 書籤；`[S0X]` 上標＝內部連結（點引用→文末註腳，註腳 `↩` 回跳首次引用處）。Chromium print-to-pdf 保留內部 anchor（v2.2）。 |
+| **Tagged PDF** | `page.pdf({ tagged:true })`：輸出 tagged PDF（螢幕閱讀器／文字重排可用）（v2.2）。 |
 
 ## 17. Web rules
 
@@ -424,6 +427,10 @@ PCC Privacy Explainers 是一個**可稽核的繁體中文 AI 隱私解說專案
 | **Accessibility** | `.skip-link`（視覺隱藏、focus 顯示，跳至 `#main`）；互動控件（reader-mode toggle／language switcher／scheme toggle）於 mobile 觸控目標 ≥ 44px；`:focus-visible` 以低特異性全域 outline 兜底（自帶 focus 樣式的元件不受影響）。 |
 | **Mid-width nav（641–900px）** | 平板／小視窗區間收斂 nav 的 gap／字級／padding，避免多層換行；`row-gap` 控制換行行距。 |
 | **Footer metadata** | 統一顯示 project name／version／commit／last updated／**language**／GitHub repo／license；格式預留與 AFM3 對齊。 |
+| **Long-doc navigation（v2.2）** | `.side-toc`：≥1240px 固定於主欄右側空白區、scrollspy 高亮目前章節（同文首 TOC 的 h2 集合、純導航）；`.back-top`：捲動 >600px 顯示、44px 觸控目標、尊重 `prefers-reduced-motion`。窄螢幕／無 JS＝退回文首 TOC。 |
+| **Text size（v2.2）** | `.font-step`（A−/A+，`.reader-tools` 內）：檔位 90/100/110/120%，只縮放 `main`；狀態載於 `<html data-font-scale>`、`localStorage['pcc-font-scale']` 持久、head 早期 script 於 paint 前套用；無 JS＝100%。 |
+| **Web fonts（v2.2）** | 自託管 **Noto Sans TC**（variable wght 400–800、105 個 unicode-range 切片、SIL OFL 1.1，`site/fonts/`）；字型堆疊在 PingFang／Hiragino 之後＝Apple 平台零下載、其他平台依用字下載切片；**零外部字型請求**。 |
+| **Dark diagrams（v2.2）** | 圖表為亮色資產（與 PDF 共用同一套 SVG）：暗色下 `figure` 以「白卡上的圖」呈現（白底＋卡內深字圖說），不重製暗色圖、不動資產。 |
 
 ## 18. Bilingual design rules
 
@@ -487,3 +494,27 @@ Dark must not weaken boundary, warning, or misconception visibility relative to 
 - 與 reader mode **正交**：2 schemes × 2 modes 共 4 組合，全部通過 §4.5 驗收；與 `html.lowfx` 相容（lowfx 仍剝除昂貴陰影，但保留色彩方案差異）。
 - **PDF 一律亮色**：`md2html.mjs` 輸出無 `data-color-scheme`，dark selectors 不生效；PDF 不得出現 scheme toggle。
 - 變更 scheme 呈現 → 更新 `qa-report.md`；可測性由 `build/debug-web.mjs` 驗證（scheme toggle 存在＋dark selectors 存在）。
+
+## 21. Readability pass（v2.2）
+
+Readability changes presentation only, never propositions.
+PDF and Web must fix the same defect the same way when they share a pipeline.
+
+### PDF（`design/base.css`＋`build/build.mjs`＋`build/md2html.mjs`）
+
+- **行長**：`--measure: 150mm`（§16 Measure）。變更後六份頁數皆須落在區間（v2.2 實測：繁中 32/16/14、英文 34/16/14）。
+- **書籤＋tagged**：`outline:true, tagged:true`（§16 Navigation／Tagged）。
+- **內部連結**：`[S0X]` 上標→`#fn-S0X`、註腳 `.backref ↩`→`#ref-S0X`（首次引用處）；與 Web 行為對齊。
+- **圖卡綁定**：`wrapFigures`／`figuresAndImages` 支援「圖片行＋圖說行同段落」的草稿寫法（`<p><img>\n<em>…</em></p>`）——否則圖卡框不生效、圖說殘留 `<em>`（CJK 無真斜體→合成偽斜體）。**圖說一律 `figcaption`、不得以斜體呈現 CJK**。
+- **英文版**：行高 1.52、`hyphens:auto`（命題集合不變，見 `readability.md` §12–§13）。
+
+### Web（`design/site.css`＋`build/build-html.mjs`）
+
+- `.side-toc`／`.back-top`／`.font-step`／自託管字型／暗色白卡圖：規格見 §17 新列。
+- `text-wrap: pretty`（段落）＋ `text-wrap: balance`（標題）：漸進增強，不支援則靜默略過。
+- 新元件一律：無 JS 有合理退路、`localStorage` key 用 `pcc-*` 前綴、44px 觸控目標、`aria-label` 雙語（`UI.zh`/`UI.en`）、`build/debug-web.mjs` 有對應檢查。
+
+### 紅線（沿用）
+
+- 可讀性只能改「怎麼說」，不能改「說了什麼」（`design/readability.md` 鐵則）；`[S0X]` 數量與集合不得變。
+- 任何影響 PDF 版面的變更 → 重跑 `build.mjs` 驗頁數區間後才能合併。

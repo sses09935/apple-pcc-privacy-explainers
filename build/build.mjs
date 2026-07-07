@@ -56,6 +56,8 @@ async function renderHtmlToPdf(page, html, outPath, { margin, docTitle, cacheNam
     headerTemplate: emptyHeader,
     footerTemplate: footer(docTitle),
     margin,
+    outline: true,  // 從 h1–h3 生成 PDF 書籤（30+ 頁文件的側欄導航）
+    tagged: true,   // tagged PDF：螢幕閱讀器與文字重排可用
   });
 }
 

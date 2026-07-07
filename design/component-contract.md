@@ -64,6 +64,9 @@ PDF（`build/md2html.mjs`）與 Web（`build/build-html.mjs`）皆解析同一�
 | `.diagram-figure` | 圖卡框（D／M／G 系列圖＋圖說） | 任何圖＋圖說 | 圖／圖說新增技術 claim（見 `design/diagram-style.md`） | ✅（`figure`） | ✅（`figure`） | 命名 `.diagram-figure` |
 | `.section-summary` | 章節頂部「先講結論」框 | 主要 H2 章首 | 引入新 claim；摘要只能改寫既有正文 | ✅ | ✅ | 同名；現以 `.callout-summary` 實現 |
 | `.takeaway-list` | 章末重點清單 | 每篇結尾「讀完帶走什麼」 | 加強宣稱強度；須可回溯既有 claim | ✅ | ✅ | 同名；現以 `.callout-summary` ＋有序清單實現 |
+| `.side-toc` | 長文側欄章節導覽＋scrollspy（≥1240px） | reader page 的 h2 ≥5 時（同文首 TOC 集合，純導航） | 放 TOC 沒有的項目；窄螢幕強行顯示 | —（PDF 走書籤 outline） | ✅ | 同名；語意＝目前位置導覽 |
+| `.back-top` | 回到頂部浮動鈕 | 捲動 >600px 顯示；44px 觸控目標 | 永久顯示、遮擋內容 | — | ✅ | 同名 |
+| `.font-step` | 字級檔 A−/A+（`.reader-tools` 內） | 長文閱讀調整正文字級（90–120%，只縮放 `main`） | 縮放 nav／footer；當成 zoom 替代品 | — | ✅ | 同名；狀態 `<html data-font-scale>` |
 
 ### 狀態對照與別名
 
@@ -80,8 +83,11 @@ PDF（`build/md2html.mjs`）與 Web（`build/build-html.mjs`）皆解析同一�
 | `.toc` | `.toc` / `.toclist` / `.toc-h`（＋mobile 收合） | Implemented |
 | `.toc-group` | 尚未分群（扁平 `.toclist`） | Proposed |
 | `.table-wrap` | `.tablewrap` | Alias |
-| `.diagram-figure` | `figure` + `figcaption` | Alias |
+| `.diagram-figure` | `figure` + `figcaption`（v2.2 起圖說同段落寫法也正確綁定，PDF＋Web 一致） | Alias |
 | `.section-summary` / `.takeaway-list` | 以 `.callout-summary` 實現；語意別名保留 | Proposed |
+| `.side-toc` | 新增（v2.2 pass）：≥1240px 固定側欄＋scrollspy；無 JS／窄螢幕退回文首 `.toc` | Implemented |
+| `.back-top` | 新增（v2.2 pass）：捲動後顯示；尊重 `prefers-reduced-motion` | Implemented |
+| `.font-step` | 新增（v2.2 pass）：檔位 90/100/110/120，`localStorage['pcc-font-scale']` 持久 | Implemented |
 
 > 改名（別名 → 規範名）時，須一次更新 CSS、`build/md2html.mjs`、`build/build-html.mjs` 與本表，並於 `qa-report.md` 記錄。在此之前以現有別名為準；不要為「對齊命名」新增重複 class 定義。
 
