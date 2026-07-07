@@ -18,7 +18,9 @@
   --font-mono: "SF Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
   --fs-body: 10.5pt;
   --lh-body: 1.62;
-  --measure: 100%;
+  /* 行長上限：150mm ≈ 每行 38–40 全形字（A4 淨寬 166mm 時每行 45 字偏長）。
+     .page-content margin auto 置中，頁首頁尾邊界仍由 render.config.json 控制。 */
+  --measure: 150mm;
   --h1-size: 22pt;
   --h2-size: 15pt;
   --h3-size: 12pt;
@@ -44,6 +46,14 @@ html, body {
 }
 
 .page-content { max-width: var(--measure); margin: 0 auto; }
+
+/* 英文版：拉丁文行高 1.62 過鬆（CJK 專用值），收到 1.52；並開啟斷字，
+   避免窄行長下技術長詞造成大空隙。命題內容不受影響（純呈現）。 */
+html:lang(en) { --lh-body: 1.52; }
+html:lang(en) p, html:lang(en) li, html:lang(en) figcaption { hyphens: auto; }
+
+/* 段末孤字改善（Chromium 117+；不支援則靜默略過） */
+p, li, figcaption { text-wrap: pretty; }
 
 /* 文件標題＝獨立標題頁：給足上方留白，顯得是刻意的封面而非擠在頂端。
    頂端細 accent rule 讓封面像「簡報／白皮書」而非單純大字（顏色隨 theme 區分受眾）。 */
@@ -138,6 +148,8 @@ figcaption {
 .endnotes li { margin-bottom: .45em; color: var(--fg); }
 .endnotes li strong { font-family: var(--font-mono); color: var(--accent); font-weight: 700; }
 .endnotes a { word-break: break-all; }
+/* 註腳 → 內文首次引用處的回跳鍵（PDF 內部連結） */
+.endnotes .backref { color: var(--muted); word-break: normal; }
 
 /* 封面：第一個 h1 區段 */
 .cover { break-after: page; padding-top: 18%; }

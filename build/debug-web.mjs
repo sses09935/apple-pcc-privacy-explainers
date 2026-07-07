@@ -38,7 +38,26 @@ const cssChecks = {
   'dark-scheme tokens': /\[data-color-scheme="dark"\]/.test(css),
   '.scheme-toggle': /\.scheme-toggle/.test(css),
   '.skip-link': /\.skip-link/.test(css),
+  '.side-toc': /\.side-toc/.test(css),
+  '.back-top': /\.back-top/.test(css),
+  'font-scale attr': /\[data-font-scale="110"\]/.test(css),
+  '.font-step': /\.font-step/.test(css),
+  'dark figure white card': /\[data-color-scheme="dark"\][^{]*figure\{/.test(css),
+  'en hyphens': /html\[lang="en"\][^{]*\{hyphens:auto\}/.test(css),
 };
+// 自託管字型：site/fonts/ 須有 CSS＋OFL＋足量 woff2 切片
+{
+  const fdir = path.join(SITE, 'fonts');
+  const fcss = path.join(fdir, 'noto-sans-tc.css');
+  if (!fs.existsSync(fcss)) issues.push('site/fonts/noto-sans-tc.css 不存在（自託管字型未複製）');
+  else {
+    const n = fs.readdirSync(fdir).filter(f => f.endsWith('.woff2')).length;
+    const refs = new Set(fs.readFileSync(fcss, 'utf8').match(/noto-tc\.\d+\.woff2/g) || []);
+    if (n < refs.size) issues.push(`site/fonts/ woff2 切片不足：${n}/${refs.size}`);
+    if (!fs.existsSync(path.join(fdir, 'OFL.txt'))) issues.push('site/fonts/OFL.txt 不存在（OFL 授權檔必須隨字型散布）');
+    console.log(`- self-hosted font: ${n} woff2 slices, css refs ${refs.size}, OFL ${fs.existsSync(path.join(fdir, 'OFL.txt')) ? 'Y' : 'N'}`);
+  }
+}
 const cssFound = Object.entries(cssChecks).filter(([, v]) => v).map(([k]) => k);
 for (const [k, v] of Object.entries(cssChecks)) if (!v) issues.push(`site.css 缺 mode selector：${k}`);
 
@@ -61,6 +80,9 @@ function checkPage(rel, { isArticle }) {
     'footer 最後更新/Last updated': /最後更新|Last updated/.test(h),
     'footer version': /releases\/tag\//.test(h),
     'footer commit': /\/commit\//.test(h),
+    '字型 CSS 載入': /<link rel="stylesheet" href="[^"]*fonts\/noto-sans-tc\.css">/.test(h),
+    '早期 font-scale script': /pcc-font-scale/.test(h),
+    'back-top 按鈕': /class="back-top"/.test(h),
   };
   for (const [k, v] of Object.entries(must)) if (!v) issues.push(`${rel}：缺 ${k}`);
 
@@ -68,6 +90,10 @@ function checkPage(rel, { isArticle }) {
     const toggle = /class="reader-mode-toggle"/.test(h);
     const hint = /class="reader-mode-hint"/.test(h);
     const togglejs = /querySelector\('\.reader-mode-toggle'\)/.test(h);
+    if (!/class="font-step"/.test(h)) issues.push(`${rel}：缺 font-step（A−/A+ 字級鈕）`);
+    if (!/querySelector\('\.font-smaller'\)/.test(h)) issues.push(`${rel}：缺 font-scale JS`);
+    if (!/class="side-toc"/.test(h)) issues.push(`${rel}：缺 side-toc（長文側欄）`);
+    if (!/side-toc a/.test(h)) issues.push(`${rel}：缺 scrollspy JS`);
     const srcRefs = count(h, /class="fnref"/g);
     const callouts = count(h, /callout callout-/g);
     srcRefsTotal += srcRefs; calloutsTotal += callouts;

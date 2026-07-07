@@ -172,7 +172,7 @@ html.lowfx .btn.primary:hover,html.lowfx .doc-top .pdf:hover{filter:none}
   .doc-top{padding:1.1em 1.15em}
   .nav .in{gap:.85em;row-gap:.35em;font-size:13.5px;padding:.55em 1.05em}
   /* 觸控目標 ≥44px（DESIGN.md §17 Accessibility） */
-  .reader-mode-toggle,.nav .language-switcher,.scheme-toggle{min-height:44px;display:inline-flex;align-items:center}
+  .reader-mode-toggle,.nav .language-switcher,.scheme-toggle,.font-step button{min-height:44px;display:inline-flex;align-items:center}
 }
 
 /* 來源註腳回跳鍵（↩ 跳回內文第一次引用處） */
@@ -186,7 +186,7 @@ html.lowfx .btn.primary:hover,html.lowfx .doc-top .pdf:hover{filter:none}
 body.dev .doc-top .kicker{font-family:var(--font-mono);letter-spacing:.02em}
 body.dev blockquote{border-radius:0 8px 8px 0}
 body.power .card,body.power .doc-top,body.power blockquote{border-radius:18px}
-body.general main{font-size:1.04em}
+body.general main{font-size:calc(1.04em*var(--fscale,1))}
 body.general .doc-top{border-radius:22px}
 body.general figure{border-radius:20px}
 
@@ -327,3 +327,53 @@ html.lowfx[data-reader-mode="audit"] .fnref a{box-shadow:none}
 /* 語言切換（繁中 ↔ English）：清楚但不喧賓奪主；連到對應頁面而非首頁 */
 .nav .language-switcher{color:var(--accent);font-weight:600;border:1px solid var(--rule);border-radius:999px;padding:.14em .75em;transition:border-color .15s,background .15s}
 .nav .language-switcher:hover,.nav .language-switcher:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
+
+/* ── v2.2 可讀性（DESIGN.md §21）────────────────────────────────────────── */
+
+/* 段末孤字／標題斷行改善（Chromium 117+；不支援則靜默略過） */
+p,li,figcaption{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+
+/* 英文頁斷字：避免窄幅下長技術詞造成大空隙（overflow-wrap 已在 body 全域） */
+html[lang="en"] main p,html[lang="en"] main li{hyphens:auto}
+
+/* 暗色下圖表為亮色資產（與 PDF 共用同一套 SVG）：以「白卡上的圖」誠實呈現，
+   圖說配色回到深字淺底（在白卡內）。不重製暗色圖、不動資產。 */
+html[data-color-scheme="dark"] figure{background:#fff;border-color:#3a4150}
+html[data-color-scheme="dark"] figcaption{color:#4a5160;border-top-color:#d8dbe2}
+
+/* 字級檔（A−/A+）：只縮放正文 main；狀態載於 <html data-font-scale>，
+   localStorage['pcc-font-scale'] 持久化；無 JS＝預設 100%。 */
+html[data-font-scale="90"]{--fscale:.9}
+html[data-font-scale="110"]{--fscale:1.1}
+html[data-font-scale="120"]{--fscale:1.2}
+main{font-size:calc(1em*var(--fscale,1))}
+.font-step{display:inline-flex;gap:.25em}
+.font-step button{font:inherit;font-size:.82em;font-weight:700;cursor:pointer;color:var(--muted);
+  background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:.32em .6em;min-width:2.3em;
+  transition:color .15s,border-color .15s,background .15s}
+.font-step button:hover,.font-step button:focus-visible{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);outline:none}
+.font-step button[disabled]{opacity:.4;cursor:default}
+
+/* 長文側欄 TOC（≥1240px）：固定於主欄右側空白區，scrollspy 高亮目前章節。
+   內容由文首 TOC 同一組 h2 生成；窄螢幕或無 JS＝現狀（文首 TOC）不變。 */
+.side-toc{display:none}
+@media(min-width:1240px){
+  .side-toc{display:block;position:fixed;top:90px;bottom:76px;overflow:auto;
+    width:212px;right:max(16px,calc((100vw - var(--maxw))/2 - 236px));
+    font-size:.8em;padding:.4em .2em .4em .95em;border-left:2px solid var(--rule)}
+  .side-toc ul{list-style:none;margin:0;padding:0;columns:1}
+  .side-toc li{margin:.34em 0;padding:0}
+  .side-toc li::before{content:none}
+  .side-toc a{color:var(--muted);text-decoration:none;display:block;line-height:1.45}
+  .side-toc a:hover{color:var(--accent)}
+  .side-toc a.on{color:var(--accent);font-weight:700}
+}
+
+/* 回到頂部（scroll > 600px 才顯示；44px 觸控目標） */
+.back-top{position:fixed;right:16px;bottom:16px;z-index:30;width:44px;height:44px;border-radius:999px;
+  border:1px solid var(--rule);background:var(--bg);color:var(--muted);font-size:1.15em;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,border-color .15s,color .15s}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover,.back-top:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+html.lowfx .back-top{box-shadow:none;transition:none}

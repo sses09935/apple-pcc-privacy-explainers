@@ -279,3 +279,20 @@
 **已知限制**：D／M／G 系列 SVG 為亮色資產，暗色下圖卡內為白底圖（assets/ 屬本輪禁改範圍；如需暗色圖屬另一波 asset 工作，暫維持與 PDF 一致的亮色圖）。
 
 **結果**：通過。底線逐條驗收——source-ref 可見度**提升**未降；status／callout 誠實醒目未弱化；未仿 Apple。
+
+## Task 08 — 設計系統稽核（2026-07-08，對應 v2.2.0）
+
+> 「PDF＋Web 可讀性 pass」：PDF 書籤／tagged／內部連結／行長、圖卡綁定 bug 修正、Web 側欄 TOC／回頂／字級檔／自託管字型／暗色白卡圖。
+> 範圍：呈現層＋build 管線（`design/base.css`、`design/site.css`、`build/build.mjs`、`build/md2html.mjs`、`build/build-html.mjs`、`build/debug-web.mjs`）、新增 `design/fonts/noto-sans-tc/`；文件（DESIGN §16/§17/§21、component-contract、readability §15、CHANGELOG、README）。**未動** `content/**`、`sources/**`、`assets/**`。
+
+- [x] `DESIGN.md` 先行更新且與實作相符（§16 Measure/Navigation/Tagged、§17 五個新列、§21 行為規格）。
+- [x] **頁數區間**：行長 150mm＋圖卡修正後重建六份——繁中 **32/16/14**、英文 **34/16/14**，皆在 28–40／14–22／12–18。
+- [x] **`[S0X]` 完整性**：註腳數 16/10/0（繁＝英），與修正前一致；QA 三腳本（check-sources／check-refs／check-schema）綠。
+- [x] **PDF 導航實測**（pdf-lib 檢查開發者版）：Outlines **53 條**、內部連結 **219**、外部連結 30、StructTreeRoot（tagged）存在。
+- [x] **圖卡綁定 bug 修正驗證**：修正前開發者／AI 使用者版（含英文）`<figure>`=0、`<em>`=8/3；修正後六份 figure/figcaption 齊全、正文 `<em>`=0（無 CJK 偽斜體）；大眾版 10 圖不受影響。
+- [x] **Web 實測**（preview，1440px／375px × 亮／暗）：side-toc 15 連結＋scrollspy 高亮正確、窄螢幕隱藏；font-step 90–120%（18→21.6px）、上下限鎖定、localStorage 持久；back-top 捲動後顯示；暗色 figure 白卡（#fff 底、卡內深灰圖說）；en 頁 `hyphens:auto` 生效；mobile 無橫向溢出、觸控目標 44px；console 零錯誤。
+- [x] **自託管字型**：105/105 woff2 切片＋OFL.txt 隨站散布；Mac 實測僅補下載 PingFang 缺字的少量切片；**零外部請求**（network 面板驗證全部 localhost）。
+- [x] `build/debug-web.mjs` 擴充並通過：CSS checks **18/18**；12 頁皆含字型 CSS／font-scale script／back-top；6 篇文章頁皆含 side-toc／font-step／scrollspy。
+- [x] 視覺強調未加強技術宣稱；來源可見度未降（fnref 樣式未變，新增的只有連結行為）。
+
+**結果**：通過。純呈現層；命題集合、來源邊界、`git diff v1.0.0 -- content/knowledge-base.md sources` 均不變。

@@ -65,6 +65,7 @@ const UI = {
     brand: ['PCC', '·', '隱私解說'], navDev: '開發者', navAi: 'AI 使用者', navGen: '大眾', navSrc: '來源', cta: 'GitHub ↗',
     switchLabel: 'English', switchAria: '切換到英文版',
     schemeToDark: '切換到深色模式', schemeToLight: '切換到淺色模式', skipLabel: '跳到內容',
+    fontGroup: '字級', fontSmaller: '縮小字級', fontLarger: '放大字級', backTop: '回到頂部', sideTocAria: '章節導覽（目前位置）',
     footDisclaimer: '非 Apple 官方出版品，與 Apple Inc. 無隸屬關係。只引用 Apple 官方來源。授權 Apache-2.0。',
     footSrc: '原始碼', footAll: '所有來源', footVer: '版本紀錄', footUpdated: '最後更新', footVersion: '版本', footLang: '語言', langName: '繁體中文',
     tocTitle: '章節', pdfLabel: pdf => `⬇ 下載 PDF（${pdf}）`,
@@ -100,6 +101,7 @@ const UI = {
     brand: ['PCC', '·', 'Privacy Explainer'], navDev: 'Developer', navAi: 'AI user', navGen: 'General', navSrc: 'Sources', cta: 'GitHub ↗',
     switchLabel: '繁體中文', switchAria: 'Switch to Traditional Chinese',
     schemeToDark: 'Switch to dark mode', schemeToLight: 'Switch to light mode', skipLabel: 'Skip to content',
+    fontGroup: 'Text size', fontSmaller: 'Decrease text size', fontLarger: 'Increase text size', backTop: 'Back to top', sideTocAria: 'Section navigation (current position)',
     footDisclaimer: 'Not an official Apple publication; not affiliated with Apple Inc. Cites Apple official sources only. Licensed under Apache-2.0.',
     footSrc: 'Source', footAll: 'All sources', footVer: 'Versions', footUpdated: 'Last updated', footVersion: 'Version', footLang: 'Language', langName: 'English',
     tocTitle: 'Sections', pdfLabel: pdf => `⬇ Download PDF (${pdf})`,
@@ -176,6 +178,7 @@ function shell({ cls, title, body, active, wide, out = '', desc, lang }) {
 <meta property="og:locale" content="${lang === 'zh' ? 'zh_Hant_TW' : 'en'}">
 <meta name="twitter:card" content="summary">
 <title>${esc(title)} — ${esc(t.siteName)}</title>
+<link rel="stylesheet" href="${P.asset}fonts/noto-sans-tc.css">
 <link rel="stylesheet" href="${P.css}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🛡️</text></svg>">
 <script>/* 裝置分級：低階省效能、高階釋放效能；早於 paint 設 class 避免閃爍 */
@@ -188,6 +191,9 @@ if(!low){var k=0,t0=performance.now();requestAnimationFrame(function loop(t){k++
 else if(k/((t-t0)/1000)<45){d.classList.remove('hifx','midfx');d.classList.add('lowfx');}});}})();</script>
 <script>/* reader/audit mode 早期套用（讀 localStorage，避免切換閃爍）；無 JS 時靜態預設 reading */
 (function(){try{if(localStorage.getItem('pcc-reader-mode')==='audit')document.documentElement.setAttribute('data-reader-mode','audit');}catch(e){}})();</script>
+<script>/* 字級檔早期套用（localStorage['pcc-font-scale']）：paint 前設定避免閃爍；無 JS＝100% */
+(function(){try{var v=localStorage.getItem('pcc-font-scale');
+if(v==='90'||v==='110'||v==='120')document.documentElement.setAttribute('data-font-scale',v);}catch(e){}})();</script>
 <script>/* color scheme 早期解析（DESIGN.md §20）：手動選擇（localStorage）優先，否則跟隨系統；paint 前套用避免閃爍；無 JS＝light */
 (function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('pcc-color-scheme');}catch(e){}
 var mq=matchMedia('(prefers-color-scheme: dark)');
@@ -198,6 +204,13 @@ if(v!=='dark'&&v!=='light')d.setAttribute('data-color-scheme',e.matches?'dark':'
 <a class="skip-link" href="#main">${t.skipLabel}</a>
 ${navHtml}
 ${wide ? `<div id="main">${body}</div>` : `<main id="main">${body}</main>`}
+<button type="button" class="back-top" aria-label="${esc(t.backTop)}" title="${esc(t.backTop)}">↑</button>
+<script>/* 回到頂部：捲動超過 600px 才顯示；尊重 prefers-reduced-motion */
+(function(){var b=document.querySelector('.back-top');if(!b)return;
+function upd(){b.classList.toggle('show',window.scrollY>600);}
+addEventListener('scroll',upd,{passive:true});upd();
+b.addEventListener('click',function(){window.scrollTo({top:0,
+behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});})();</script>
 <div class="foot">${t.footDisclaimer}
 · <a href="${GH}">${t.footSrc}</a> · <a href="sources.html">${t.footAll}</a> · <a href="versions.html">${t.footVer}</a><br>
 ${t.footUpdated}：${BUILD.date}${BUILD.hash ? ` · <a href="${GH}/commit/${BUILD.hash}">${BUILD.hash}</a>` : ''}${VERSION ? ` · ${t.footVersion} <a href="${GH}/releases/tag/${VERSION}">${VERSION}</a>` : ''} · ${t.footLang}：${t.langName}</div>
@@ -220,6 +233,10 @@ d.setAttribute('data-color-scheme',next);try{localStorage.setItem('pcc-color-sch
 
 function figuresAndImages(html, assetPrefix) {
   html = html.replace(/<p>(<img\s+[^>]*>)<\/p>\s*<p><em>([\s\S]*?)<\/em><\/p>/g,
+    (_, img, cap) => `<figure>${img}<figcaption>${cap}</figcaption></figure>`);
+  // 圖與圖說同段落（無空行）→ <p><img>\n<em>…</em></p>：同 md2html.wrapFigures，
+  // 一併吸收為 figcaption（否則開發者/AI 使用者版圖卡框不生效、圖說偽斜體）。
+  html = html.replace(/<p>(<img\s+[^>]*>)\s*<em>([\s\S]*?)<\/em><\/p>/g,
     (_, img, cap) => `<figure>${img}<figcaption>${cap}</figcaption></figure>`);
   html = html.replace(/<p>(<img\s+[^>]*alt="([^"]*)"[^>]*>)<\/p>/g,
     (_, img, alt) => `<figure>${img}${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`);
@@ -278,13 +295,34 @@ function stripLeadingMeta(html) {
   return html;
 }
 
-function tocFrom(html, lang) {
-  const items = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<a class="anchor"/g)]
+function tocItems(html) {
+  return [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<a class="anchor"/g)]
     .map(m => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, '').trim() }))
     .filter(i => i.id !== 'sources');
+}
+
+function tocFrom(html, lang) {
+  const items = tocItems(html);
   if (items.length < 3) return '';
   return `<nav class="toc"><div class="toc-h">${UI[lang].tocTitle}</div><ul class="toclist">` +
     items.map(i => `<li><a href="#${i.id}">${esc(i.text)}</a></li>`).join('') + `</ul></nav>`;
+}
+
+// 長文側欄 TOC（≥1240px 顯示，見 site.css .side-toc）＋ scrollspy 高亮目前章節。
+// 與文首 TOC 同一組 h2；純導航、無新內容。無 JS 或窄螢幕＝退回文首 TOC。
+function sideTocFrom(html, lang) {
+  const items = tocItems(html);
+  if (items.length < 5) return ''; // 短文不需要側欄
+  const nav = `<nav class="side-toc" aria-label="${esc(UI[lang].sideTocAria)}"><ul>` +
+    items.map(i => `<li><a href="#${i.id}">${esc(i.text)}</a></li>`).join('') + `</ul></nav>`;
+  const spy = `<script>/* scrollspy：以捲動位置高亮側欄目前章節（passive、無外部請求） */
+(function(){var links=[].slice.call(document.querySelectorAll('.side-toc a'));if(!links.length)return;
+var hs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+function spy(){var y=window.scrollY+96,cur=hs[0];
+for(var i=0;i<hs.length;i++){if(hs[i].offsetTop<=y)cur=hs[i];else break;}
+links.forEach(function(a){a.classList.toggle('on',cur&&a.getAttribute('href')==='#'+cur.id);});}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy,{passive:true});spy();})();</script>`;
+  return nav + spy;
 }
 
 function buildDoc(doc, sources, lang) {
@@ -304,6 +342,9 @@ function buildDoc(doc, sources, lang) {
     <h1>${titleHtml}</h1>
     <div class="reader-tools" role="group" aria-label="reader mode">
       <span class="reader-mode-hint">${esc(t.readerHintReading)}</span>
+      <span class="font-step" role="group" aria-label="${esc(t.fontGroup)}">
+        <button type="button" class="font-smaller" aria-label="${esc(t.fontSmaller)}" title="${esc(t.fontSmaller)}">A−</button>
+        <button type="button" class="font-larger" aria-label="${esc(t.fontLarger)}" title="${esc(t.fontLarger)}">A＋</button></span>
       <button type="button" class="reader-mode-toggle" aria-pressed="false"
         data-act-reading="${esc(t.readerActReading)}" data-act-audit="${esc(t.readerActAudit)}"
         data-hint-reading="${esc(t.readerHintReading)}" data-hint-audit="${esc(t.readerHintAudit)}">${esc(t.readerActReading)}</button></div>
@@ -320,7 +361,20 @@ render(cur==='audit'?'audit':'reading');
 b.addEventListener('click',function(){var next=root.getAttribute('data-reader-mode')==='audit'?'reading':'audit';
 render(next);try{localStorage.setItem('pcc-reader-mode',next);}catch(e){}});
 })();</script>`;
-  return shell({ cls: doc.cls, title: L.title, active: doc.key, out: doc.out, desc: L.desc, lang, body: top + tocFrom(html, lang) + html + togglejs });
+  // 字級檔（A−/A+）：檔位 90/100/110/120，只縮放 main；持久化 pcc-font-scale。
+  const fontjs = `<script>(function(){
+var root=document.documentElement,SC=['90','100','110','120'];
+var minus=document.querySelector('.font-smaller'),plus=document.querySelector('.font-larger');
+if(!minus||!plus)return;
+function cur(){var v=root.getAttribute('data-font-scale');return SC.indexOf(v==null?'100':v);}
+function apply(i){i=Math.max(0,Math.min(SC.length-1,i));var v=SC[i];
+if(v==='100')root.removeAttribute('data-font-scale');else root.setAttribute('data-font-scale',v);
+try{localStorage.setItem('pcc-font-scale',v);}catch(e){}
+minus.disabled=i===0;plus.disabled=i===SC.length-1;}
+apply(cur());
+minus.addEventListener('click',function(){apply(cur()-1);});
+plus.addEventListener('click',function(){apply(cur()+1);});})();</script>`;
+  return shell({ cls: doc.cls, title: L.title, active: doc.key, out: doc.out, desc: L.desc, lang, body: top + tocFrom(html, lang) + html + sideTocFrom(html, lang) + togglejs + fontjs });
 }
 
 function buildIndex(lang) {
@@ -382,12 +436,14 @@ function gitTags() {
 }
 
 const VERSION_NOTES = {
-  'v2.1.0': 'Web 可讀性與跨裝置更新（純呈現層、Web only）：新增亮／暗色彩方案（nav 切換鈕＋跟隨系統、localStorage 持久、三受眾 accent 暗色版本）；Reading 模式來源 pill 有效對比強化至 ≥3:1；無障礙收尾（skip link、mobile 44px 觸控目標、focus-visible 兜底）；中頻寬 nav 收斂；修正繁中 PDF 下載連結。PDF 與核心事實層同 v2.0.0。',
+  'v2.2.0': 'PDF＋Web 可讀性 pass（純呈現層）：PDF 書籤＋tagged＋內部連結（引用↔註腳雙向）、行長收斂 150mm、英文版行高/斷字；修正開發者版與 AI 使用者版圖卡從未生效、圖說偽斜體的 bug；Web 新增側欄 TOC＋scrollspy、回到頂部、A−/A+ 字級檔、自託管 Noto Sans TC（OFL 1.1、零外部請求）、暗色白卡圖。技術事實與所有來源零變動。',
+  'v2.1.0':'Web 可讀性與跨裝置更新（純呈現層、Web only）：新增亮／暗色彩方案（nav 切換鈕＋跟隨系統、localStorage 持久、三受眾 accent 暗色版本）；Reading 模式來源 pill 有效對比強化至 ≥3:1；無障礙收尾（skip link、mobile 44px 觸控目標、focus-visible 兜底）；中頻寬 nav 收斂；修正繁中 PDF 下載連結。PDF 與核心事實層同 v2.0.0。',
   'v2.0.0': '整併 v1.0.0 以來的雙語、可讀性設計系統與查核模式工作為現行 canonical 版本：新增英文版（Web `/en/`＋6 份雙語 PDF）、繁中 ↔ 英文語言切換、source-aligned 翻譯治理與術語表；統一 PDF/Web 可讀性設計系統（callout 五型、source pill、章首先講結論／誤解／takeaway）；Reading/Audit 兩模式（查核模式高亮來源與邊界，localStorage 持久）；英文圖表（`assets/**/en/`）；opt-in `?debug=1` debug banner 與 `build/debug-web.mjs`。DESIGN.md 升為人類＋AI-agent 設計 source of truth，新增 design references（design.md／OpenKnowledge／MkDocs／GOV.UK／Primer／USWDS）與 knowledge governance；footer／版本 metadata 對齊 apple-afm3-explainers 版本線。技術事實、KB 與所有來源自 v1.0.0 起零變動。',
   'v1.0.0': '三份解說 PDF + Web 站台（Firebase 正規站 + GitHub Pages 鏡像）；單一事實庫逐條附 Apple 官方來源、來源索引、內文↔來源雙向註腳；CI 自動稽核 + 防漂移部署；SEO；Apache-2.0。',
 };
 const VERSION_NOTES_EN = {
-  'v2.1.0': 'Web readability and cross-device update (presentation-only, Web only): light/dark color schemes (nav toggle + follow-system, persisted in localStorage, dark accent variants for all three audiences); reading-mode source-pill effective contrast raised to ≥3:1; accessibility polish (skip link, 44px touch targets on mobile, focus-visible fallback); mid-width nav cleanup; fixed zh-Hant PDF download links. PDFs and the fact layer are unchanged from v2.0.0.',
+  'v2.2.0': 'PDF + Web readability pass (presentation-only): PDF bookmarks + tagged PDF + internal links (citation ↔ endnote both ways), body measure narrowed to 150mm, English line-height/hyphenation; fixed a bug where figure cards never applied and captions rendered as synthetic italics in the developer and AI-user editions; Web adds a sidebar TOC with scrollspy, back-to-top, A−/A+ text-size steps, self-hosted Noto Sans TC (OFL 1.1, zero external requests) and white-card figures in dark mode. Technical facts and all sources unchanged.',
+  'v2.1.0':'Web readability and cross-device update (presentation-only, Web only): light/dark color schemes (nav toggle + follow-system, persisted in localStorage, dark accent variants for all three audiences); reading-mode source-pill effective contrast raised to ≥3:1; accessibility polish (skip link, 44px touch targets on mobile, focus-visible fallback); mid-width nav cleanup; fixed zh-Hant PDF download links. PDFs and the fact layer are unchanged from v2.0.0.',
   'v2.0.0': 'Consolidates the bilingual, readability design-system and audit-mode work since v1.0.0 into the current canonical release: English editions (Web `/en/` + 6 bilingual PDFs), TC ↔ EN language switching, source-aligned translation governance and a term map; a unified PDF/Web readability design system (five callout types, source pill, section summaries / misconception / takeaway); Reading/Audit modes (audit highlights sources and boundaries, persisted in localStorage); English diagrams (`assets/**/en/`); an opt-in `?debug=1` banner and `build/debug-web.mjs`. DESIGN.md upgraded into a human + AI-agent design source of truth with design references (design.md / OpenKnowledge / MkDocs / GOV.UK / Primer / USWDS) and knowledge governance; footer/version metadata aligned with the apple-afm3-explainers release line. Technical facts, KB and all sources unchanged since v1.0.0.',
   'v1.0.0': 'Three audience PDFs + web site (Firebase canonical + GitHub Pages mirror); single knowledge base with per-claim Apple official sources, source index, two-way footnotes; CI audits + anti-drift deploy; SEO; Apache-2.0.',
 };
@@ -427,6 +483,9 @@ function main() {
   fs.mkdirSync(SITE, { recursive: true });
   const sources = loadSources();
   copyDir(path.join(REPO, 'assets'), path.join(SITE, 'assets'));
+  // 自託管 Noto Sans TC（SIL OFL 1.1）：非 Apple 平台的 CJK 字型兜底；
+  // Mac/iOS 有 PingFang 時瀏覽器不會下載任何切片（字型堆疊順序在 site.css）。
+  copyDir(path.join(REPO, 'design/fonts/noto-sans-tc'), path.join(SITE, 'fonts'));
   fs.copyFileSync(path.join(REPO, 'design/site.css'), path.join(SITE, 'site.css'));
   fs.writeFileSync(path.join(SITE, '.nojekyll'), '');
   writeLocale('zh', SITE, sources);          // 繁中 → site/

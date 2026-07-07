@@ -6,6 +6,28 @@
 
 > **版本線**：本 repo 於 2026-06-30 重建為單一 baseline commit 起點。`v1.0.0` 與 `v2.0.0` 指向**同一個 baseline commit**（無 tag 間 diff；[1.0.0] 條目保留原 2026-06-22 初版發布內容的描述）；`v2.0.0` 整併先前的設計系統、雙語與可讀性／查核模式工作，對齊 `apple-afm3-explainers` 版本線；**`v2.1.0` 起為正常逐版演進**。現行版本以 [Releases](https://github.com/sses09935/apple-pcc-privacy-explainers/releases) 為準。
 
+## [2.2.0] — 2026-07-08
+
+PDF＋Web 可讀性 pass（**純呈現層**；技術事實、KB 與所有來源零變動，六份 PDF 註腳數 16/10/0 不變）。
+
+### Added
+- **PDF 書籤＋tagged PDF**：`page.pdf({ outline:true, tagged:true })`——h1–h3 自動生成側欄書籤（開發者版 53 條）；tagged 結構供螢幕閱讀器／文字重排。
+- **PDF 內部連結**：`[S0X]` 上標可點跳到文末註腳、註腳 `↩` 回跳首次引用處（開發者版內部連結 219 個）；與 Web 註腳行為對齊。
+- **Web 長文導航**：`.side-toc`（≥1240px 固定側欄＋scrollspy 高亮目前章節）＋`.back-top`（回到頂部，尊重 `prefers-reduced-motion`）。
+- **Web 字級檔**：`.font-step`（A−/A+，90–120% 只縮放正文；`localStorage['pcc-font-scale']` 持久、paint 前套用）。
+- **自託管 Noto Sans TC**（variable wght 400–800、105 切片、SIL OFL 1.1，`site/fonts/`）：非 Apple 平台的 CJK 字型兜底；Apple 平台仍用 PingFang、幾乎零額外下載；**網站維持零外部請求**。
+
+### Changed
+- **PDF 行長收斂**：`--measure: 150mm`（≈38–40 全形字／行，原 A4 淨寬 ≈45 字偏長）；英文版行高 1.62→1.52＋`hyphens:auto`。六份頁數仍在區間：繁中 32/16/14、英文 34/16/14。
+- **修正圖卡綁定 bug**：開發者版與 AI 使用者版（含英文版）草稿的「圖片＋圖說同段落」寫法未被 `wrapFigures`／`figuresAndImages` 吸收——圖卡框（`figure`）從未生效、圖說以 `<em>`（CJK 合成偽斜體）殘留。修正後 PDF＋Web 圖說一律 `figcaption` 直立呈現（大眾版原本即正確）。
+- **暗色下圖表**改以「白卡上的圖」呈現（圖為亮色資產、與 PDF 共用；不重製暗色圖）。
+- 段落 `text-wrap:pretty`、標題 `text-wrap:balance`（漸進增強，不支援則靜默略過）。
+- `build/debug-web.mjs` 新增 side-toc／back-top／font-step／自託管字型（含 OFL）／dark figure／en hyphens 檢查（CSS selector 檢查 18 項全綠）。
+
+### Notes
+- 未動 `content/**`、`sources/**`、`assets/**`；`git diff v1.0.0 -- content/knowledge-base.md sources` 仍為空。
+- PDF 版面因行長／圖卡修正而重排（頁數 31/15/13→32/16/14、38/19/14→34/16/14），內容命題不變。
+
 ## [2.1.0] — 2026-07-04
 
 Web 可讀性與跨裝置 pass（**純呈現層、Web only**；PDF 與核心事實層同 v2.0.0）。
@@ -57,6 +79,7 @@ Bilingual PCC Readability and Audit Mode System — 整併 v1.0.0 以來的雙�
 - 單一事實庫逐條附 Apple 官方來源、來源索引（type／年份／網域）、內文↔來源雙向註腳。
 - 來源純度／引用完整性／來源 schema 稽核（本地 `npm --prefix build run qa`）＋ 防漂移 Firebase 部署；SEO（sitemap／robots／canonical／OG）。Apache-2.0。
 
+[2.2.0]: https://github.com/sses09935/apple-pcc-privacy-explainers/releases/tag/v2.2.0
 [2.1.0]: https://github.com/sses09935/apple-pcc-privacy-explainers/releases/tag/v2.1.0
 [2.0.0]: https://github.com/sses09935/apple-pcc-privacy-explainers/releases/tag/v2.0.0
 [1.0.0]: https://github.com/sses09935/apple-pcc-privacy-explainers/releases/tag/v1.0.0

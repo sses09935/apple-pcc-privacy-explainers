@@ -120,6 +120,15 @@ Private Cloud Compute（PCC）可以先理解成 Apple 為部分雲端 AI 任務
 
 Web 亮／暗兩方案（`DESIGN.md` §4.5／§20）皆須：正文對比 ≥ 4.5:1（AA）；Reading 模式 source pill **有效對比 ≥ 3:1**（前景色 × opacity 疊底色計算）；boundary／warning／misconception callout 在暗色下不得比亮色更不醒目。暗色是純呈現層——不得藉配色改變 claim 語氣或降低來源可見度。
 
+## 15. 行長、導航與字級（v2.2）
+
+排版層的可讀性底線（純呈現，命題集合不變）：
+
+- **PDF 行長**：正文欄寬 `--measure: 150mm`（≈38–40 全形字／行）；英文版行高 1.52＋`hyphens:auto`。**任何影響 PDF 版面的變更都必須重跑 `build.mjs` 確認六份頁數在區間內**（繁中 28–40／14–22／12–18，英文同區間）。
+- **PDF 導航**：書籤（outline）＋`[S0X]`↔註腳內部連結＋tagged PDF 是可及性基線，不得移除；圖說一律 `figcaption`，**CJK 不得以合成斜體呈現**。
+- **Web 長文**：`.side-toc`（寬螢幕側欄＋scrollspy）與 `.back-top` 只做導航、不新增內容；`.font-step` 字級檔只縮放正文。
+- **字型**：自託管 Noto Sans TC 只是非 Apple 平台的字型兜底（SIL OFL 1.1）；不得因字型換用改變任何措辭或強調。
+
 ---
 
 ## PCC 專屬語氣（tone）
